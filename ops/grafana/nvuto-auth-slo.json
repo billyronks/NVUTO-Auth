@@ -1,0 +1,8 @@
+{
+  "title": "NVUTO-Auth Redacted SRE & SLO Overview",
+  "schemaVersion": 39,
+  "panels": [
+    {"id": 1, "title": "Login Outcomes (Low-Cardinality)", "expr": "sum by (outcome) (rate(auth_login_total[5m]))"},
+    {"id": 2, "title": "Refresh Reuse Revocations", "expr": "rate(auth_refresh_reuse_total[5m])"}
+  ]
+}

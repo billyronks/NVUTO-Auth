@@ -1,0 +1,19 @@
+groups:
+  - name: nvuto-auth-slo-burn
+    rules:
+      - alert: NVUTOAuthHighErrorBurnRate
+        expr: sum(rate(auth_login_total{outcome="error_503"}[5m])) / clamp_min(sum(rate(auth_login_total[5m])), 1) > 0.005
+        for: 5m
+        labels:
+          severity: page
+        annotations:
+          summary: "NVUTO-Auth 99.95% availability error budget fast burn"
+          runbook: "ops/runbooks/RB-01-RefreshReuseAndDBOutage.md"
+      - alert: NVUTOAuthRefreshReuseSpike
+        expr: increase(auth_refresh_reuse_total[5m]) > 10
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Elevated refresh-family reuse revocations detected"
+          runbook: "ops/runbooks/RB-01-RefreshReuseAndDBOutage.md"
