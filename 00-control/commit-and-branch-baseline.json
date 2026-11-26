@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "volume": "33-discovery-consolidation",
+  "read_only_audit": true,
+  "repositories": [
+    {
+      "name": "NVUTO-Auth",
+      "availability": "VERIFIED_LOCAL",
+      "pinned_baseline_sha": "fad398872fa44404b8023f252fbb507ae772e648",
+      "head_sha": "DYNAMIC_DESCENDANT_OF_fad398872fa44404b8023f252fbb507ae772e648",
+      "branch": "feat/nvuto-auth-enhancements",
+      "descends_from_pinned_baseline": true,
+      "go_module": "github.com/billyronks/NVUTO-Auth",
+      "go_version": "1.27.3",
+      "openapi_total_operations": 26,
+      "standalone_auth_operations": 24,
+      "schema_table_count": 10,
+      "schema_tables": [
+        "auth_audit",
+        "auth_grants",
+        "auth_outbox",
+        "auth_rate",
+        "auth_recovery",
+        "auth_refresh",
+        "auth_schema",
+        "auth_sessions",
+        "auth_tenants",
+        "auth_users"
+      ],
+      "license": "MIT",
+      "license_sha256": "2e39379a51b34f3728b214ed81f1389facb5655bbd40bdf4e24a98fcd901345f"
+    },
+    {
+      "name": "StratoID",
+      "pinned_baseline_sha": "7cff753f50c921a97c158494acbd0a7f5ed4570a",
+      "expected_license": "Proprietary/Enterprise",
+      "role": "Enterprise Control Plane, BFF & SpiceDB Host",
+      "availability": "BLOCKED_EXTERNAL",
+      "head_sha": null,
+      "honesty_note": "Sibling repository not mounted in isolated workspace; anchored to pinned Volume 33 SHA."
+    },
+    {
+      "name": "Nvuto-Platform_Services",
+      "pinned_baseline_sha": "692f6aef72de159b05befae0ca59c5dd1d283d63",
+      "expected_license": "Internal",
+      "role": "Relying-Party Platform Middleware",
+      "availability": "BLOCKED_EXTERNAL",
+      "head_sha": null,
+      "honesty_note": "Sibling repository not mounted in isolated workspace; anchored to pinned Volume 33 SHA."
+    },
+    {
+      "name": "brivas-verify",
+      "pinned_baseline_sha": "9b770390693fd9fd8c5f2a9783805954ab74eae4",
+      "expected_license": "Internal",
+      "role": "Telecom Verification Vertical Overlay",
+      "availability": "BLOCKED_EXTERNAL",
+      "head_sha": null,
+      "honesty_note": "Sibling repository not mounted in isolated workspace; anchored to pinned Volume 33 SHA."
+    },
+    {
+      "name": "atlas-design-system",
+      "pinned_baseline_sha": "14ca90fb4c4007660937752c90d9f31bd1a619bb",
+      "expected_license": "Internal",
+      "role": "Section 4A Design Tokens & Primitives",
+      "availability": "BLOCKED_EXTERNAL",
+      "head_sha": null,
+      "honesty_note": "Sibling repository not mounted in isolated workspace; anchored to pinned Volume 33 SHA."
+    }
+  ],
+  "contradictions_live_audit": {
+    "CONTRA-001": {
+      "status": "OPEN",
+      "anchor": "internal/service/sessions.go"
+    },
+    "CONTRA-002": {
+      "status": "OPEN",
+      "anchor": "internal/service/service.go"
+    },
+    "CONTRA-003": {
+      "status": "OPEN",
+      "anchor": "examples/resource-server/main.go"
+    },
+    "CONTRA-004": {
+      "status": "OPEN",
+      "anchor": "internal/service/account.js"
+    },
+    "CONTRA-005": {
+      "status": "OPEN",
+      "anchor": "internal/service/sessions.go"
+    },
+    "CONTRA-006": {
+      "status": "BLOCKED_EXTERNAL",
+      "anchor": "StratoID/platform/tenancy/authentik_access.go"
+    },
+    "CONTRA-007": {
+      "status": "OPEN",
+      "anchor": "scripts/check.py"
+    }
+  }
+}

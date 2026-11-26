@@ -1,0 +1,25 @@
+# NVUTO-Auth Volume 33 — Living Authentik-Exit & Peer IAM Parity Scorecard
+# Rubric (Master Directive 3.2): 0=absent, 1=concept/claim, 2=partial/demo, 3=tested within scope, 4=deployed with independent evidence
+schema_version: "1.0.0"
+volume: "33-discovery-consolidation"
+evaluated_at: "2026-11-26"
+baseline_sha: "fad398872fa44404b8023f252fbb507ae772e648"
+comparators_cited:
+  - {"vendor": "Authentik", "version": "2026.8", "license": "MIT/Commercial", "access_date": "2026-11-24", "benchmark_status": "NOT_RUN"}
+  - {"vendor": "Keycloak", "version": "26.x", "license": "Apache-2.0", "access_date": "2026-11-24", "benchmark_status": "NOT_RUN"}
+  - {"vendor": "ZITADEL", "version": "2.x", "license": "AGPL-3.0", "access_date": "2026-11-24", "benchmark_status": "NOT_RUN"}
+  - {"vendor": "Ory Hydra OSS", "version": "2.x", "license": "Apache-2.0", "access_date": "2026-11-24", "benchmark_status": "NOT_RUN"}
+  - {"vendor": "Auth0", "version": "SaaS-2026", "license": "Proprietary", "access_date": "2026-11-24", "benchmark_status": "NOT_RUN"}
+  - {"vendor": "WorkOS", "version": "SaaS-2026", "license": "Proprietary", "access_date": "2026-11-24", "benchmark_status": "NOT_RUN"}
+  - {"vendor": "Clerk", "version": "SaaS-2026", "license": "Proprietary", "access_date": "2026-11-24", "benchmark_status": "NOT_RUN"}
+capabilities:
+  - {"id": "PAR-01", "capability": "Opaque 256-bit Reference Session & Refresh-Family Reuse Revocation", "track": "Standalone-MIT", "as_is_score": 3, "target_score": 4, "status": "VERIFIED_TESTED", "verification_ref": "internal/service:TestStrictRequestsAndBrowserHeaders"}
+  - {"id": "PAR-02", "capability": "Bcrypt-12 Password Policy & Step-Up Session-Bound Proof", "track": "Standalone-MIT", "as_is_score": 3, "target_score": 4, "status": "VERIFIED_TESTED", "verification_ref": "internal/service:TestPasswordPolicy"}
+  - {"id": "PAR-03", "capability": "TOTP MFA with Pending-Setup Isolation, Replay Guard & 10 Recovery Codes", "track": "Standalone-MIT", "as_is_score": 3, "target_score": 4, "status": "VERIFIED_TESTED", "verification_ref": "internal/service:TestEncryptionConfiguration"}
+  - {"id": "PAR-04", "capability": "AES-256-GCM Encrypted Transactional Outbox & Offline Key Rotation", "track": "Standalone-MIT", "as_is_score": 3, "target_score": 4, "status": "VERIFIED_TESTED", "verification_ref": "internal/service:TestEncryptionConfiguration"}
+  - {"id": "PAR-05", "capability": "Least-Privilege PostgreSQL 18 Runtime Role & Append-Only Audit", "track": "Standalone-MIT", "as_is_score": 3, "target_score": 4, "status": "VERIFIED_TESTED", "verification_ref": "internal/service:TestConfigFailsClosed"}
+  - {"id": "PAR-06", "capability": "OIDC/OAuth2 Authorization Code + PKCE S256 via Ory Hydra OSS on PostgreSQL 18", "track": "Track-A", "as_is_score": 0, "target_score": 4, "status": "PROPOSED", "verification_ref": "NOT_RUN:BLK-002-OIDF-Conformance"}
+  - {"id": "PAR-07", "capability": "Provider-Neutral ClaimsNormalizer & 27-Claim Ambiguity Guard", "track": "Track-A", "as_is_score": 0, "target_score": 4, "status": "PROPOSED", "verification_ref": "PLANNED:PROMPT-11"}
+  - {"id": "PAR-08", "capability": "SpiceDB ReBAC Authorization PDP & Tenant Isolation", "track": "Track-A", "as_is_score": 1, "target_score": 4, "status": "PARTIAL", "verification_ref": "internal/config:TestEnterpriseModeValidPostgreSQL18HydraAndSpiceDB"}
+  - {"id": "PAR-09", "capability": "SAML 2.0, SCIM 2.0, LDAP & Forward-Auth Enterprise Federation", "track": "Track-B", "as_is_score": 0, "target_score": 4, "status": "PLANNED", "verification_ref": "PLANNED:PROMPT-28"}
+  - {"id": "PAR-10", "capability": "RFC 8693 AI-Agent On-Behalf-Of Delegation & Scoped Sub-Tokens", "track": "Track-B", "as_is_score": 0, "target_score": 4, "status": "PROPOSED", "verification_ref": "PLANNED:PROMPT-13"}
