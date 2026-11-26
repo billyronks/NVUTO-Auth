@@ -1,0 +1,34 @@
+{
+  "prompt_id": "PROMPT-03",
+  "volume": "03-domain-driven-design",
+  "wave": "Wave 1 \u2014 Core Engine Hardening",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "673cd9fd4488a7bcfe8800d438d3ed138516618d",
+  "files_changed": [
+    "internal/domain/values.go",
+    "internal/domain/domain_test.go",
+    "internal/service/service.go",
+    "docs/domain/glossary.json"
+  ],
+  "commands_run": [
+    {
+      "cmd": "go test ./internal/domain/... ./internal/service/...",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/check.py",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/package.py && python scripts/verify_package.py",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "StratoID sibling repo domain adapters remain BLOCKED_EXTERNAL in single-repo workspace"
+  ],
+  "honesty_tags": {
+    "stratoid_tenancy_repo": "BLOCKED_EXTERNAL"
+  }
+}
