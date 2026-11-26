@@ -1,0 +1,36 @@
+{
+  "prompt_id": "PROMPT-14",
+  "volume": "14-agentic-workforce",
+  "wave": "Wave 4 \u2014 Agentic & Knowledge Plane",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "7a02cadd16bf6f2e46b7d015db35f3f54d893856",
+  "files_changed": [
+    "workforce/ownership-map.yaml",
+    ".github/CODEOWNERS",
+    "scripts/worktree_orchestrator.py",
+    "scripts/verify_handoffs.py",
+    "scripts/test_worktree_orchestrator.py",
+    "scripts/package.py"
+  ],
+  "commands_run": [
+    {
+      "cmd": "python scripts/worktree_orchestrator.py --validate-ownership",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/verify_handoffs.py",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/check.py",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "Remote GitHub branch protection rules require repository admin API settings (BLOCKED_EXTERNAL until push/merge approval)"
+  ],
+  "honesty_tags": {
+    "github_branch_protection_api": "BLOCKED_EXTERNAL"
+  }
+}
