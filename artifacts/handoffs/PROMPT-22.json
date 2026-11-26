@@ -1,0 +1,30 @@
+{
+  "prompt_id": "PROMPT-22",
+  "volume": "22-sre-observability",
+  "wave": "Wave 5 \u2014 Verification, Delivery & Ops",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "2d1963f73c76123c5f9eb81a0d35fe96ab145898",
+  "files_changed": [
+    "internal/telemetry/metrics.go",
+    "internal/telemetry/metrics_test.go",
+    "ops/prometheus/alerts.yaml",
+    "ops/grafana/nvuto-auth-slo.json",
+    "ops/runbooks/RB-01-RefreshReuseAndDBOutage.md",
+    "ops/dr/verify_pitr_restore.sh",
+    "scripts/package.py"
+  ],
+  "commands_run": [
+    {
+      "cmd": "go test -v ./internal/telemetry/...",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "promtool CLI binary not installed locally; alerts-to-runbook 1:1 mapping verified in internal/telemetry/metrics_test.go"
+  ],
+  "honesty_tags": {
+    "promtool_cli": "NOT_RUN",
+    "telemetry_pii_firewall": "PASS_LOCAL"
+  }
+}
