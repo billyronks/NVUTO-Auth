@@ -1,0 +1,43 @@
+{
+  "prompt_id": "PROMPT-08",
+  "volume": "08-backend-schema",
+  "wave": "Wave 1 \u2014 Core Engine Hardening",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "ea545d044b35e95d3f51feeb6d37965af9be2305",
+  "files_changed": [
+    "internal/service/sessions.go",
+    "internal/service/schema_test.go",
+    "migrations/0001_init.sql",
+    "migrations/0001_init.down.sql",
+    "migrations/0002_hotpath_indexes.sql",
+    "tests/sql/verify_constraints.sql",
+    "scripts/integration.py",
+    "scripts/package.py",
+    "00-control/commit-and-branch-baseline.json"
+  ],
+  "commands_run": [
+    {
+      "cmd": "python scripts/integration.py (real PostgreSQL 18.3 + tests/sql/verify_constraints.sql + pg_dump/pg_restore)",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/check.py",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/package.py && python scripts/verify_package.py",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "contradictions_closed": [
+    "CONTRA-005"
+  ],
+  "unresolved_risks": [
+    "Multi-node YugabyteDB YSQL qualification gate remains NOT_RUN (and strictly forbidden for Hydra OSS per ADR-004)"
+  ],
+  "honesty_tags": {
+    "postgresql_18_real_cluster": "PASS_LOCAL",
+    "yugabytedb_qualification": "NOT_RUN"
+  }
+}
