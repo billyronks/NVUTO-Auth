@@ -1,0 +1,7 @@
+apiVersion: v2
+name: nvuto-auth
+description: Hardened FROM-scratch UID 65532 NVUTO-Auth service on PostgreSQL 18 (ADR-004 compliant)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+

@@ -1,0 +1,23 @@
+replicaCount: 2
+
+image:
+  repository: ghcr.io/billyronks/nvuto-auth
+  pullPolicy: IfNotPresent
+
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  runAsGroup: 65532
+  readOnlyRootFilesystem: true
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop: ["ALL"]
+
+database:
+  engine: postgresql-18
+  sslmode: verify-full
+
+hydra:
+  enabled: false
+  databaseEngine: postgresql-18 # ADR-004 Hard Law: supported PostgreSQL 18 only
+  exposeAdminIngress: false

@@ -17,7 +17,7 @@ def run(root,env,pg,port,command,evidence_directory):
  psql=[pg/('psql.exe' if os.name=='nt' else 'psql'),'-h','127.0.0.1','-p',port,'-U','nvuto_test','-d','auth_acceptance','-v','ON_ERROR_STOP=1']
  command(psql+['-c',"UPDATE auth_users SET verified=true WHERE email='product-example@example.test' AND tenant_id=(SELECT id FROM auth_tenants WHERE slug='workspace')"],env=env,stdout=subprocess.DEVNULL)
  tenant=subprocess.check_output([str(x) for x in psql+['-At','-c',"SELECT id FROM auth_tenants WHERE slug='workspace'"]],env=env,text=True).strip()
- binary=root/'.cache/product-app.exe'
+ binary=root/('.cache/product-app'+('.exe' if os.name=='nt' else ''))
  command(['go','build','-o',binary,'./examples/product-app'],cwd=root,env=env)
  with socket.socket() as sock:sock.bind(('127.0.0.1',0));app_port=sock.getsockname()[1]
  app=f'http://127.0.0.1:{app_port}';settings=dict(env,AUTH_URL=auth,APP_PUBLIC_URL=app,APP_LISTEN_ADDR=f'127.0.0.1:{app_port}',EXPECTED_TENANT_ID=tenant)

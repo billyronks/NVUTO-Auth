@@ -35,9 +35,9 @@ try:
  race=['-race'] if os.environ.get('AUTH_TEST_RACE')=='1' else []
  command(['go','test',*race,'-p','2','-tags=integration','-count=1','-v','./internal/service'],cwd=root,env=env)
  # Exercise the actual command-line migration and running HTTP binary.
- command(['go','build','-o',root/'.cache/nvuto-auth.exe','.'],cwd=root,env=env)
+ command(['go','build','-o',root/('.cache/nvuto-auth'+suffix),'.'],cwd=root,env=env)
  env.update(DATABASE_URL=env['AUTH_TEST_ADMIN_URL'],PUBLIC_URL='http://127.0.0.1:8081',AUTH_ACTIVE_KEY='v2',AUTH_ENCRYPTION_KEYS='v1:'+'78'*32+',v2:'+'79'*32,SMTP_HOST='127.0.0.1',SMTP_PORT='1',MAIL_FROM='auth@example.test',RUNTIME_DATABASE_ROLE='auth_runtime')
- command([root/'.cache/nvuto-auth.exe','migrate'],cwd=root,env=env)
+ command([root/('.cache/nvuto-auth'+suffix),'migrate'],cwd=root,env=env)
  command([pg/('psql'+suffix),'-h','127.0.0.1','-p',port,'-U','nvuto_test','-d','auth_acceptance','-v','ON_ERROR_STOP=1','-f',root/'tests/sql/verify_constraints.sql'],env=env,stdout=subprocess.DEVNULL)
  env['DATABASE_URL']=env['AUTH_TEST_DATABASE_URL']
  with socket.socket() as sock:
@@ -45,7 +45,7 @@ try:
  env['LISTEN_ADDR']=f'127.0.0.1:{http_port}'
  env['PUBLIC_URL']=f'http://127.0.0.1:{http_port}'
  env['REGISTRATION_MODE']='public' # Synthetic example fixture in this isolated database only.
- server=subprocess.Popen([str(root/'.cache/nvuto-auth.exe'),'serve'],cwd=root,env=env,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
+ server=subprocess.Popen([str(root/('.cache/nvuto-auth'+suffix)),'serve'],cwd=root,env=env,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
  try:
   for attempt in range(100):
    if server.poll() is not None:raise RuntimeError('Service startup failed: '+server.stderr.read().decode())

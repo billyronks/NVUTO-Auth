@@ -93,7 +93,7 @@
       "anchor": "StratoID/platform/tenancy/authentik_access.go"
     },
     "CONTRA-007": {
-      "status": "OPEN",
+      "status": "REMEDIATED",
       "anchor": "scripts/check.py"
     }
   }

@@ -13,6 +13,7 @@ for entry in manifest:
  name,want=entry['path'],entry['sha256']
  if hashlib.sha256((source/name).read_bytes()).hexdigest()!=want:raise SystemExit('Manifest mismatch: '+name)
  if any(part in ['reference','.local','.cache','.git'] for part in pathlib.Path(name).parts):raise SystemExit('Private data included')
+exe_suffix='.exe' if os.name=='nt' else ''
 env=os.environ.copy();env['GOCACHE']=str(root/'.cache/go-build');env['GOMODCACHE']=str(root/'.cache/go-mod');env['GOMAXPROCS']='2';env['GOFLAGS']='-p=2'
-for args in [['go','test','./...'],['go','vet','./...'],['go','build','-trimpath','-o',str(check/'nvuto-auth.exe'),'.']]:subprocess.run(args,cwd=source,env=env,check=True)
+for args in [['go','test','./...'],['go','vet','./...'],['go','build','-trimpath','-o',str(check/('nvuto-auth'+exe_suffix)),'.']]:subprocess.run(args,cwd=source,env=env,check=True)
 print('Clean extracted release builds and tests independently; all source hashes match.')
