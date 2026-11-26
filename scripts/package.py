@@ -1,8 +1,8 @@
 """Create a deterministic source release from an explicit public allowlist."""
 import hashlib,json,pathlib,zipfile
 root=pathlib.Path(__file__).resolve().parents[1]
-files=['main.go','go.mod','go.sum','README.md','LICENSE','NOTICE','THIRD_PARTY_NOTICES.md','SECURITY.md','CONTRIBUTING.md','CHANGELOG.md','.env.example','.gitignore','.gitattributes','.dockerignore','Dockerfile','compose.yaml','compose.production.yaml','openapi.json','.trivyignore','Jenkinsfile','Makefile']
-for folder in ['internal','scripts','docs','examples','deploy','.github','third_party','00-control','discovery','tests','migrations','sdk','tools','authz','security','compliance','evals','workforce','knowledge','roadmap','infra','ops']:
+files=['main.go','go.mod','go.sum','README.md','LICENSE','NOTICE','THIRD_PARTY_NOTICES.md','SECURITY.md','CONTRIBUTING.md','CHANGELOG.md','.env.example','.gitignore','.gitattributes','.dockerignore','Dockerfile','compose.yaml','compose.production.yaml','openapi.json','.trivyignore','Jenkinsfile','Makefile','AGENTS.md','CLAUDE.md']
+for folder in ['cmd','internal','scripts','docs','examples','deploy','.github','third_party','00-control','discovery','tests','migrations','sdk','tools','authz','security','compliance','evals','workforce','knowledge','roadmap','infra','ops','.cursor']:
  files.extend(str(p.relative_to(root)).replace('\\','/') for p in (root/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc')
 files=sorted(set(files))
 for name in files:
