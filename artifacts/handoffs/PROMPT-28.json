@@ -1,0 +1,27 @@
+{
+  "prompt_id": "PROMPT-28",
+  "volume": "28-partner-ecosystem",
+  "wave": "Wave 6 \u2014 Governance, Ecosystem & GA",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "04fe035d1e50beca67c6d40354139390871fd4b0",
+  "files_changed": [
+    "internal/scim/users.go",
+    "internal/scim/ecosystem_test.go",
+    "internal/federation/broker.go",
+    "internal/federation/broker_test.go"
+  ],
+  "commands_run": [
+    {
+      "cmd": "go test -v ./internal/scim/... ./internal/federation/...",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "Live Okta / Microsoft Entra ID / Google Workspace tenant sandboxes require external SaaS credentials (BLOCKED_EXTERNAL)"
+  ],
+  "honesty_tags": {
+    "scim_and_federation_guards": "PASS_LOCAL",
+    "live_okta_entra_sandbox": "BLOCKED_EXTERNAL"
+  }
+}
