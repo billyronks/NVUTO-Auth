@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "volume": "16-tickets-roadmap",
+  "tickets": [
+    {"id": "TK-001", "workstream": "WS-00", "sprint": 1, "pod": "P06", "title": "Wave 0 PRD Acceptance Matrix & 5-Repo Archaeology", "contradictions": [], "depends_on": [], "gate": "G0", "cutover_stage": "Stage-0", "status": "DONE", "commit_ref": "HEAD~10"},
+    {"id": "TK-002", "workstream": "WS-01", "sprint": 1, "pod": "P01", "title": "Close CONTRA-001..003 (DB Clock, OpenAPI Decode, Resource 503)", "contradictions": ["CONTRA-001", "CONTRA-002", "CONTRA-003"], "depends_on": ["TK-001"], "gate": "G1", "cutover_stage": "Stage-0", "status": "DONE", "commit_ref": "HEAD~8"},
+    {"id": "TK-003", "workstream": "WS-01", "sprint": 1, "pod": "P05", "title": "Close CONTRA-005 Duplicate Session Query & PG18 Migrations", "contradictions": ["CONTRA-005"], "depends_on": ["TK-002"], "gate": "G1", "cutover_stage": "Stage-0", "status": "DONE", "commit_ref": "HEAD~6"},
+    {"id": "TK-004", "workstream": "WS-02", "sprint": 1, "pod": "P03", "title": "Close CONTRA-004 Single-Flight Refresh Mutex & WCAG 2.2 AA /account", "contradictions": ["CONTRA-004"], "depends_on": ["TK-002"], "gate": "G5", "cutover_stage": "Stage-0", "status": "DONE", "commit_ref": "HEAD~4"},
+    {"id": "TK-005", "workstream": "WS-03", "sprint": 1, "pod": "P04", "title": "Close CONTRA-006 ClaimsNormalizer & 27-Claim Ambiguity Guard", "contradictions": ["CONTRA-006"], "depends_on": ["TK-002"], "gate": "G3", "cutover_stage": "Stage-1", "status": "PARTIAL", "commit_ref": ""},
+    {"id": "TK-006", "workstream": "WS-05", "sprint": 1, "pod": "P05", "title": "Close CONTRA-007 Cross-Platform Binary Suffix & Non-Mutating Check", "contradictions": ["CONTRA-007"], "depends_on": ["TK-001"], "gate": "G1", "cutover_stage": "Stage-0", "status": "PLANNED", "commit_ref": ""},
+    {"id": "TK-007", "workstream": "WS-04", "sprint": 2, "pod": "P02", "title": "Track A Ory Hydra OSS on PostgreSQL 18 + OIDF Conformance", "contradictions": [], "depends_on": ["TK-003", "TK-005"], "gate": "G2", "cutover_stage": "Stage-1", "status": "NOT_RUN", "commit_ref": ""},
+    {"id": "TK-008", "workstream": "WS-06", "sprint": 3, "pod": "P05", "title": "Canary Cohort Cutover (Internal -> 5% -> 25% -> 100%) & <=15m Rollback", "contradictions": [], "depends_on": ["TK-006", "TK-007"], "gate": "G4", "cutover_stage": "Stage-2", "status": "BLOCKED_EXTERNAL", "commit_ref": ""},
+    {"id": "TK-009", "workstream": "WS-07", "sprint": 3, "pod": "P06", "title": "P06 Matched-Hardware Benchmark vs Authentik 2026.8 & PITR Soak", "contradictions": [], "depends_on": ["TK-007"], "gate": "G6", "cutover_stage": "Stage-3", "status": "NOT_RUN", "commit_ref": ""},
+    {"id": "TK-010", "workstream": "WS-08", "sprint": 4, "pod": "P06", "title": "External Pentest Clearance & Track B Enterprise Federation", "contradictions": [], "depends_on": ["TK-008", "TK-009"], "gate": "G7", "cutover_stage": "Stage-4", "status": "BLOCKED_EXTERNAL", "commit_ref": ""},
+    {"id": "TK-011", "workstream": "WS-09", "sprint": 4, "pod": "P06", "title": "Unanimous 7-Role GA Release Passport & Day 0-30 Hypercare", "contradictions": [], "depends_on": ["TK-010"], "gate": "G8", "cutover_stage": "Stage-4", "status": "BLOCKED_EXTERNAL", "commit_ref": ""}
+  ]
+}

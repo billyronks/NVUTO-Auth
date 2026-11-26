@@ -1,0 +1,12 @@
+id,workstream,sprint,pod,title,contradictions,depends_on,gate,cutover_stage,status
+TK-001,WS-00,1,P06,Wave 0 PRD Acceptance Matrix & 5-Repo Archaeology,,,G0,Stage-0,DONE
+TK-002,WS-01,1,P01,Close CONTRA-001..003 (DB Clock OpenAPI Decode Resource 503),CONTRA-001|CONTRA-002|CONTRA-003,TK-001,G1,Stage-0,DONE
+TK-003,WS-01,1,P05,Close CONTRA-005 Duplicate Session Query & PG18 Migrations,CONTRA-005,TK-002,G1,Stage-0,DONE
+TK-004,WS-02,1,P03,Close CONTRA-004 Single-Flight Refresh Mutex & WCAG 2.2 AA /account,CONTRA-004,TK-002,G5,Stage-0,DONE
+TK-005,WS-03,1,P04,Close CONTRA-006 ClaimsNormalizer & 27-Claim Ambiguity Guard,CONTRA-006,TK-002,G3,Stage-1,PARTIAL
+TK-006,WS-05,1,P05,Close CONTRA-007 Cross-Platform Binary Suffix & Non-Mutating Check,CONTRA-007,TK-001,G1,Stage-0,PLANNED
+TK-007,WS-04,2,P02,Track A Ory Hydra OSS on PostgreSQL 18 + OIDF Conformance,,TK-003|TK-005,G2,Stage-1,NOT_RUN
+TK-008,WS-06,3,P05,Canary Cohort Cutover & <=15m Rollback,,TK-006|TK-007,G4,Stage-2,BLOCKED_EXTERNAL
+TK-009,WS-07,3,P06,P06 Matched-Hardware Benchmark vs Authentik 2026.8 & PITR Soak,,TK-007,G6,Stage-3,NOT_RUN
+TK-010,WS-08,4,P06,External Pentest Clearance & Track B Enterprise Federation,,TK-008|TK-009,G7,Stage-4,BLOCKED_EXTERNAL
+TK-011,WS-09,4,P06,Unanimous 7-Role GA Release Passport & Day 0-30 Hypercare,,TK-010,G8,Stage-4,BLOCKED_EXTERNAL
