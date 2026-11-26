@@ -1,0 +1,31 @@
+{
+  "prompt_id": "PROMPT-18",
+  "volume": "18-performance-reliability",
+  "wave": "Wave 5 \u2014 Verification, Delivery & Ops",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "e0aa82b03b18c05098f133f2ab5f631152da5eaa",
+  "files_changed": [
+    "internal/resilience/bulkhead.go",
+    "tests/perf/workloads_manifest.json",
+    "tests/perf/smoke.js",
+    "tests/chaos/chaos_test.go"
+  ],
+  "commands_run": [
+    {
+      "cmd": "go test -v ./internal/resilience/... ./tests/chaos/...",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/check.py",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "k6 CLI binary and P06 matched-hardware benchmark vs Authentik 2026.8 remain NOT_RUN (BLK-004)"
+  ],
+  "honesty_tags": {
+    "k6_cli": "NOT_RUN",
+    "p06_matched_hardware_benchmark": "NOT_RUN"
+  }
+}
