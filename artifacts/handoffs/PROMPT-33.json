@@ -1,0 +1,38 @@
+{
+  "prompt_id": "PROMPT-33",
+  "volume": "33-discovery-consolidation",
+  "wave": "Wave 0 \u2014 Foundation & Contracts",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "a8bbfff2c5d6fd93538b02c0ae4c7fce2b2ea7d9",
+  "files_changed": [
+    "00-control/decisions-and-contradictions.md",
+    "00-control/commit-and-branch-baseline.json",
+    "discovery/parity-scorecard.yaml",
+    "scripts/repo_archaeology.py",
+    "scripts/test_repo_archaeology.py",
+    "scripts/package.py"
+  ],
+  "commands_run": [
+    {
+      "cmd": "python scripts/repo_archaeology.py --read-only --verify-baseline",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/check.py",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/package.py && python scripts/verify_package.py",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "Sibling repositories (StratoID, Nvuto-Platform_Services, brivas-verify, atlas-design-system) not mounted locally; anchored to pinned Volume 33 SHAs as BLOCKED_EXTERNAL",
+    "CONTRA-001..005 and CONTRA-007 tracked OPEN for remediation in Waves 1, 2, and 5"
+  ],
+  "honesty_tags": {
+    "sibling_repos_local_clone": "BLOCKED_EXTERNAL",
+    "competitor_tps_benchmark": "NOT_RUN"
+  }
+}
