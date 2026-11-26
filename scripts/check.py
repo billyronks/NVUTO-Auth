@@ -14,7 +14,7 @@ env['GOMODCACHE'] = str(root / '.cache/go-mod')
 
 subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'scripts', '-p', 'test_*.py'], cwd=root, check=True)
 
-gofmt_targets = ['main.go', 'internal', 'examples', 'deploy/caddy', 'tests', 'sdk', 'tools']
+gofmt_targets = ['main.go', 'cmd', 'internal', 'examples', 'deploy/caddy', 'tests', 'sdk', 'tools']
 print('Running: gofmt -l', ' '.join(gofmt_targets), flush=True)
 unformatted = subprocess.check_output(['gofmt', '-l', *gofmt_targets], cwd=root, env=env, text=True).strip()
 if unformatted:
