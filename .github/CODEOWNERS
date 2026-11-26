@@ -1,0 +1,7 @@
+# Security-critical paths require 2 senior human reviewers; AI authoring agents cannot self-approve.
+/internal/service/crypto.go      @nvuto/security-leads @nvuto/core-architects
+/internal/service/schema.sql     @nvuto/db-architects @nvuto/security-leads
+/internal/bff/cookies.go         @nvuto/security-leads @nvuto/frontend-leads
+/internal/authz/claims.go        @nvuto/iam-architects @nvuto/security-leads
+/authz/schema.zed                @nvuto/iam-architects @nvuto/security-leads
+/migrations/                     @nvuto/db-architects @nvuto/sre-leads

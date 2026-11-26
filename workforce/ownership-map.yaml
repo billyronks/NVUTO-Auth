@@ -1,0 +1,11 @@
+# NVUTO-Auth Volume 14 — Disjoint Multi-Agent Workforce Ownership Map (P01..P06)
+schema_version: "1.0.0"
+volume: "14-agentic-workforce"
+max_atomic_pr_loc: 400
+pods:
+  - {"id": "P01", "name": "Core Identity & Crypto Engine", "globs": ["main.go", "internal/service/", "internal/config/", "internal/outbox/", "internal/saga/"]}
+  - {"id": "P02", "name": "Protocol Plane, SDKs & MCP", "globs": ["sdk/", "tools/", "examples/"]}
+  - {"id": "P03", "name": "Edge BFF & Design System", "globs": ["internal/bff/", "docs/design/", "tests/frontend/"]}
+  - {"id": "P04", "name": "Zero-Trust AuthZ, Domain & Federation", "globs": ["internal/authz/", "internal/domain/", "authz/", "internal/scim/", "internal/federation/"]}
+  - {"id": "P05", "name": "Migrations, Infra, CI & SRE", "globs": ["migrations/", "deploy/", "scripts/", "ops/", "infra/"]}
+  - {"id": "P06", "name": "Security, Compliance, Knowledge & Evals", "globs": ["internal/security/", "internal/ai/", "security/", "compliance/", "evals/", "knowledge/", "00-control/", "discovery/", "docs/acceptance/", "docs/architecture/", "tests/architecture/", "tests/sql/", "workforce/"]}
