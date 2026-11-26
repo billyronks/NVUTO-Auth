@@ -3,7 +3,7 @@ import pathlib
 import re
 import sys
 
-HOME_PATH_PATTERN = re.compile(r"(/Users/[A-Za-z0-9_]+|C:\\\\Users\\\\[A-Za-z0-9_]+|/home/[A-Za-z0-9_]+)")
+HOME_PATH_PATTERN = re.compile(r"(/Users/[A-Za-z0-9_.-]+|C:\\+Users\\+[A-Za-z0-9_.-]+|C:/Users/[A-Za-z0-9_.-]+|/home/[A-Za-z0-9_.-]+)")
 
 
 def verify_instructions(root: pathlib.Path, sample_override: str | None = None) -> None:
