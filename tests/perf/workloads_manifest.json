@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "volume": "18-performance-reliability",
+  "p06_matched_hardware_benchmark_status": "NOT_RUN",
+  "workloads": [
+    {"id": "W01", "name": "login_bcrypt12", "endpoint": "POST /api/v1/auth/login", "staging_status": "NOT_RUN"},
+    {"id": "W02", "name": "refresh_rotation", "endpoint": "POST /api/v1/auth/refresh", "staging_status": "NOT_RUN"},
+    {"id": "W03", "name": "hot_me_or_jwks_read", "endpoint": "GET /api/v1/auth/me", "staging_status": "NOT_RUN"},
+    {"id": "W04", "name": "oidc_auth_code_pkce_s256", "endpoint": "POST /oauth2/token", "staging_status": "NOT_RUN"},
+    {"id": "W05", "name": "token_introspect_and_revoke", "endpoint": "POST /oauth2/revoke", "staging_status": "NOT_RUN"},
+    {"id": "W06", "name": "webauthn_passkey_ceremony", "endpoint": "POST /api/v1/webauthn/assertion", "staging_status": "NOT_RUN"},
+    {"id": "W07", "name": "spicedb_rebac_check", "endpoint": "gRPC PermissionsService/CheckPermission", "staging_status": "NOT_RUN"},
+    {"id": "W08", "name": "scim_v2_bulk_sync", "endpoint": "POST /scim/v2/Users", "staging_status": "NOT_RUN"}
+  ]
+}
+
