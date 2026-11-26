@@ -151,4 +151,3 @@ func TestUbiquitousLanguageGlossaryMatchesOpenAPIAndSchemaSQL(t *testing.T) {
 		}
 	}
 }
-

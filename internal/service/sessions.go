@@ -91,12 +91,8 @@ func (s *Service) sensitive(r *http.Request, p principal, proof string, fn func(
 		if !valid(u) || u.Version != p.Version {
 			return nil, denied
 		}
-		var ok bool
-		if e = tx.QueryRow(r.Context(), "SELECT EXISTS(SELECT 1 FROM auth_sessions WHERE id=$1 AND user_id=$2 AND NOT revoked AND version=$3 AND access_expires>clock_timestamp() AND expires>clock_timestamp() AND access_hash=$4)", p.Session, p.ID, p.Version, p.AccessHash).Scan(&ok); e != nil {
+		if e := activeSession(r.Context(), tx, p); e != nil {
 			return nil, e
-		}
-		if !ok {
-			return nil, denied
 		}
 		if e = consume(r.Context(), tx, u, "stepup", proof, p.Session); e != nil {
 			return nil, e
@@ -225,13 +221,6 @@ func (s *Service) adminChange(r *http.Request, mfa bool) (any, error) {
 		}
 		if e = activeSession(r.Context(), tx, p); e != nil {
 			return nil, e
-		}
-		var alive bool
-		if e = tx.QueryRow(r.Context(), "SELECT EXISTS(SELECT 1 FROM auth_sessions WHERE id=$1 AND NOT revoked AND version=$2 AND access_expires>clock_timestamp() AND expires>clock_timestamp())", p.Session, p.Version).Scan(&alive); e != nil {
-			return nil, e
-		}
-		if !alive {
-			return nil, denied
 		}
 		if e = consume(r.Context(), tx, actor, "stepup", q.Proof, p.Session); e != nil {
 			return nil, e

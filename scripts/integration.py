@@ -38,6 +38,7 @@ try:
  command(['go','build','-o',root/'.cache/nvuto-auth.exe','.'],cwd=root,env=env)
  env.update(DATABASE_URL=env['AUTH_TEST_ADMIN_URL'],PUBLIC_URL='http://127.0.0.1:8081',AUTH_ACTIVE_KEY='v2',AUTH_ENCRYPTION_KEYS='v1:'+'78'*32+',v2:'+'79'*32,SMTP_HOST='127.0.0.1',SMTP_PORT='1',MAIL_FROM='auth@example.test',RUNTIME_DATABASE_ROLE='auth_runtime')
  command([root/'.cache/nvuto-auth.exe','migrate'],cwd=root,env=env)
+ command([pg/('psql'+suffix),'-h','127.0.0.1','-p',port,'-U','nvuto_test','-d','auth_acceptance','-v','ON_ERROR_STOP=1','-f',root/'tests/sql/verify_constraints.sql'],env=env,stdout=subprocess.DEVNULL)
  env['DATABASE_URL']=env['AUTH_TEST_DATABASE_URL']
  with socket.socket() as sock:
   sock.bind(('127.0.0.1',0));http_port=sock.getsockname()[1]

@@ -85,7 +85,7 @@
       "anchor": "internal/service/account.js"
     },
     "CONTRA-005": {
-      "status": "OPEN",
+      "status": "REMEDIATED",
       "anchor": "internal/service/sessions.go"
     },
     "CONTRA-006": {
