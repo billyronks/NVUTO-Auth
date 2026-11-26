@@ -1,0 +1,31 @@
+{
+  "prompt_id": "PROMPT-12",
+  "volume": "12-threat-modelling",
+  "wave": "Wave 3 \u2014 API, Events, AuthZ & Threats",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "06fb82931409a83eb67c048f6af1b78ca6e63528",
+  "files_changed": [
+    "internal/security/controls.go",
+    "internal/security/controls_test.go",
+    "security/threat-model.yaml",
+    "scripts/package.py"
+  ],
+  "commands_run": [
+    {
+      "cmd": "go test -v ./internal/security/...",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/check.py",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "gosec CLI binary not pre-installed locally; go vet and baseline govulncheck evidence verified"
+  ],
+  "honesty_tags": {
+    "gosec_cli": "NOT_RUN",
+    "threat_model_t01_t30": "PASS_LOCAL"
+  }
+}
