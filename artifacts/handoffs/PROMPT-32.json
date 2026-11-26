@@ -1,0 +1,32 @@
+{
+  "prompt_id": "PROMPT-32",
+  "volume": "32-vertical-overlays",
+  "wave": "Wave 6 \u2014 Governance, Ecosystem & GA",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "98ad6fa84694b2527efbb0a236f2e18d0eca53bd",
+  "files_changed": [
+    "scripts/verify_agent_instructions.py",
+    "internal/policy/overlays.go",
+    "internal/policy/overlays_test.go",
+    "internal/risk/brivas.go",
+    "internal/risk/brivas_test.go"
+  ],
+  "commands_run": [
+    {
+      "cmd": "go test -v ./internal/policy/... ./internal/risk/...",
+      "exit_code": 0
+    },
+    {
+      "cmd": "C:\\Python314\\python.exe scripts/check.py --no-mutate",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "Live telecom carrier HLR/SIM-swap API requires external brivas-verify credentials (BLOCKED_EXTERNAL)"
+  ],
+  "honesty_tags": {
+    "vertical_lattice_property_tests": "PASS_LOCAL",
+    "live_brivas_carrier_api": "BLOCKED_EXTERNAL"
+  }
+}
