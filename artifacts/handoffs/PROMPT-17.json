@@ -1,0 +1,34 @@
+{
+  "prompt_id": "PROMPT-17",
+  "volume": "17-bdd-tdd",
+  "wave": "Wave 5 \u2014 Verification, Delivery & Ops",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "068900093d106dc7531a3552e6b0fc38f8c36742",
+  "files_changed": [
+    "tests/bdd/identity_journeys.feature",
+    "tests/bdd/bdd_contract_test.go",
+    "scripts/mutation_check.py"
+  ],
+  "commands_run": [
+    {
+      "cmd": "go test -v -count=2 ./tests/bdd/...",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/mutation_check.py (4/4 = 100% security mutants killed)",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/check.py",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "Playwright browser E2E runner remains NOT_RUN locally"
+  ],
+  "honesty_tags": {
+    "mutation_kill_rate": "PASS_LOCAL_100_PCT",
+    "playwright_e2e": "NOT_RUN"
+  }
+}
