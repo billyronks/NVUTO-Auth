@@ -1,0 +1,35 @@
+{
+  "prompt_id": "PROMPT-05",
+  "volume": "05-ui-ux",
+  "wave": "Wave 2 \u2014 Protocol, BFF & UX",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "65f98a207451170b39848d13f91261cbd1981588",
+  "files_changed": [
+    "docs/design/DESIGN.md",
+    "docs/design/tokens.css",
+    "internal/service/account.css",
+    "internal/service/account.html",
+    "internal/service/account.js",
+    "internal/service/browser.go",
+    "internal/service/service.go",
+    "internal/service/ui_a11y_test.go"
+  ],
+  "commands_run": [
+    {
+      "cmd": "go test -v ./internal/service/... -run TestAccountUIWCAG22AAContrastLandmarksAndAntiDarkPatterns",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/check.py && python scripts/package.py && python scripts/verify_package.py",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "StratoID/apps/web Next.js console and headless Playwright/axe-core browser suite remain BLOCKED_EXTERNAL locally"
+  ],
+  "honesty_tags": {
+    "stratoid_web_console": "BLOCKED_EXTERNAL",
+    "playwright_axe_browser": "NOT_RUN"
+  }
+}
