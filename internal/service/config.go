@@ -16,9 +16,12 @@ import (
 	"os"
 	"strings"
 	"unicode/utf8"
+
+	"github.com/billyronks/NVUTO-Auth/internal/config"
 )
 
 type Config struct {
+	Features                                             config.FeatureRegistry
 	TrustedProxies                                       []netip.Prefix
 	SMTPRootCAs                                          *x509.CertPool
 	DatabaseURL, PublicURL, Listen, ActiveKey            string
@@ -108,6 +111,11 @@ func LoadConfig() (Config, error) {
 	if !local && dbURL.Query().Get("sslmode") != "verify-full" {
 		return c, errors.New("remote database requires sslmode=verify-full")
 	}
+	features, e := config.LoadDefaultFeatureRegistry()
+	if e != nil {
+		return c, e
+	}
+	c.Features = features
 	return c, nil
 }
 
