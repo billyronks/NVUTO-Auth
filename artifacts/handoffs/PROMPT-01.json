@@ -1,0 +1,47 @@
+{
+  "prompt_id": "PROMPT-01",
+  "volume": "01-product-vision-prd",
+  "wave": "Wave 0 \u2014 Foundation & Contracts",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "9af811602200ccbeb2bb51d38d0dd63bf9d75d47",
+  "files_changed": [
+    "internal/config/features.go",
+    "internal/config/features_test.go",
+    "internal/service/config.go",
+    "docs/acceptance/prd-acceptance-matrix.yaml",
+    "docs/acceptance/gates-g0-g7-checklist.md",
+    "scripts/verify_prd_matrix.py",
+    "scripts/test_verify_prd_matrix.py",
+    "scripts/check.py",
+    "scripts/package.py"
+  ],
+  "commands_run": [
+    {
+      "cmd": "python scripts/verify_prd_matrix.py --strict",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/check.py",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/package.py && python scripts/verify_package.py",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "BLK-001: Live production Authentik consumer inventory inaccessible locally",
+    "BLK-002: Official OIDF OP Conformance Suite not yet run",
+    "BLK-003: External SMTP/ACME/KMS/WebAuthn hardware not connected locally",
+    "BLK-004: P06 matched-hardware capacity benchmark not yet run",
+    "Snyk MCP scan skipped: user not authenticated in local Snyk CLI/MCP session"
+  ],
+  "honesty_tags": {
+    "overall_ga_verdict": "NO-GO (PENDING EXTERNAL/STAGING GATES)",
+    "oidf_conformance": "NOT_RUN",
+    "staging_canary": "BLOCKED_EXTERNAL",
+    "matched_hardware_benchmark": "NOT_RUN",
+    "snyk_mcp": "BLOCKED_EXTERNAL"
+  }
+}
