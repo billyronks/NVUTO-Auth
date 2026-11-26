@@ -1,0 +1,34 @@
+# NVUTO-Auth Volume 24 — 22-Framework Standards & Regulatory Control Matrix
+# Honesty Law: Technical alignment is strictly ALIGNED_UNAUDITED until external assessor certification.
+schema_version: "1.0.0"
+volume: "24-standards-compliance"
+external_certificates_claimed: 0
+baseline_floors:
+  min_tls_version: "1.2"
+  max_access_token_ttl_seconds: 900
+  min_bcrypt_cost: 12
+  min_audit_retention_days: 180
+frameworks:
+  - {"id": "SOC2", "posture": "ALIGNED_UNAUDITED", "control_ref": "internal/audit/worm.go"}
+  - {"id": "SOC1", "posture": "ALIGNED_UNAUDITED", "control_ref": "internal/audit/worm.go"}
+  - {"id": "ISO27001", "posture": "ALIGNED_UNAUDITED", "control_ref": "security/threat-model.yaml"}
+  - {"id": "ISO20000", "posture": "ALIGNED_UNAUDITED", "control_ref": "ops/runbooks/RB-01-RefreshReuseAndDBOutage.md"}
+  - {"id": "ISO42001", "posture": "ALIGNED_UNAUDITED", "control_ref": "internal/ai/guardrails.go"}
+  - {"id": "HIPAA", "posture": "ALIGNED_UNAUDITED", "control_ref": "internal/security/controls.go"}
+  - {"id": "HITRUST", "posture": "ALIGNED_UNAUDITED", "control_ref": "security/threat-model.yaml"}
+  - {"id": "PCI_DSS", "posture": "ALIGNED_UNAUDITED", "control_ref": "internal/service/crypto.go"}
+  - {"id": "FEDRAMP", "posture": "ALIGNED_UNAUDITED", "control_ref": "internal/service/mfa.go"}
+  - {"id": "FISMA", "posture": "ALIGNED_UNAUDITED", "control_ref": "internal/service/mfa.go"}
+  - {"id": "CMMC", "posture": "ALIGNED_UNAUDITED", "control_ref": "internal/authz/claims.go"}
+  - {"id": "NIST_800_53", "posture": "ALIGNED_UNAUDITED", "control_ref": "internal/service/sessions.go"}
+  - {"id": "NIST_CSF", "posture": "ALIGNED_UNAUDITED", "control_ref": "security/threat-model.yaml"}
+  - {"id": "NIST_AI_RMF", "posture": "ALIGNED_UNAUDITED", "control_ref": "internal/ai/guardrails.go"}
+  - {"id": "NIST_SSDF", "posture": "ALIGNED_UNAUDITED", "control_ref": "scripts/check.py"}
+  - {"id": "EU_AI_ACT", "posture": "ALIGNED_UNAUDITED", "control_ref": "internal/ai/guardrails.go"}
+  - {"id": "GDPR", "posture": "ALIGNED_UNAUDITED", "control_ref": "internal/service/operations.go"}
+  - {"id": "CCPA", "posture": "ALIGNED_UNAUDITED", "control_ref": "internal/service/operations.go"}
+  - {"id": "DORA", "posture": "ALIGNED_UNAUDITED", "control_ref": "tests/chaos/chaos_test.go"}
+  - {"id": "NIS2", "posture": "ALIGNED_UNAUDITED", "control_ref": "ops/prometheus/alerts.yaml"}
+  - {"id": "SLSA", "posture": "ALIGNED_UNAUDITED", "control_ref": "scripts/package.py"}
+  - {"id": "CIS_BENCHMARKS", "posture": "ALIGNED_UNAUDITED", "control_ref": "Dockerfile"}
+
