@@ -117,7 +117,7 @@ func (s *Service) stepup(w http.ResponseWriter, r *http.Request) (any, error) {
 				return nil, denied
 			}
 		}
-		token, e := grant(r.Context(), tx, u, "stepup", 5*time.Minute)
+		token, e := grant(r.Context(), tx, u, "stepup", stepUpTTL)
 		if e != nil {
 			return nil, e
 		}
