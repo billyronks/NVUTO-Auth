@@ -1,0 +1,31 @@
+{
+  "prompt_id": "PROMPT-26",
+  "volume": "26-manuals-admin",
+  "wave": "Wave 6 \u2014 Governance, Ecosystem & GA",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "4e378068e587cb1210083e84496fc7fb83ac9a01",
+  "files_changed": [
+    "cmd/nvuto-ctl/main.go",
+    "cmd/nvuto-ctl/main_test.go",
+    "docs/CONFIGURATION-REFERENCE.md",
+    "scripts/verify_manual_snippets.py",
+    "scripts/check.py"
+  ],
+  "commands_run": [
+    {
+      "cmd": "C:\\Python314\\python.exe scripts/verify_manual_snippets.py",
+      "exit_code": 0
+    },
+    {
+      "cmd": "go test -v ./cmd/nvuto-ctl/...",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "StratoID Admin Console UI screenshots remain in external StratoID repo (BLOCKED_EXTERNAL)"
+  ],
+  "honesty_tags": {
+    "manual_env_cli_parity": "PASS_LOCAL"
+  }
+}
