@@ -1,0 +1,6 @@
+{
+  "schema_version": "1.0.0",
+  "volume": "29-adr-rfc",
+  "max_exception_ttl_days": 30,
+  "active_exceptions": []
+}
