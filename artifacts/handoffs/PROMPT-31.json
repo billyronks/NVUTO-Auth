@@ -1,0 +1,25 @@
+{
+  "prompt_id": "PROMPT-31",
+  "volume": "31-ga-gate",
+  "wave": "Wave 6 \u2014 Governance, Ecosystem & GA",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "b1eba2cf5a0510a73d1074c77e0cdfd00a575a43",
+  "files_changed": [
+    "docs/finalization/GA_EVIDENCE.md",
+    "scripts/evaluate_ga_passport.py",
+    "scripts/test_wave6_governance.py"
+  ],
+  "commands_run": [
+    {
+      "cmd": "C:\\Python314\\python.exe scripts/evaluate_ga_passport.py --strict-honesty",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "Gates G2, G4, G6, G7, G8 remain honestly NOT_RUN/BLOCKED_EXTERNAL/PENDING; overall verdict locked at NO-GO"
+  ],
+  "honesty_tags": {
+    "overall_ga_verdict": "NO-GO (PENDING EXTERNAL/STAGING GATES)"
+  }
+}
