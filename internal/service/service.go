@@ -8,11 +8,11 @@ import (
 	"io"
 	"log"
 	"net/http"
-	"net/mail"
 	"strings"
 	"time"
 	"unicode/utf8"
 
+	"github.com/billyronks/NVUTO-Auth/internal/domain"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -135,20 +135,8 @@ func decode(r *http.Request) (request, error) {
 }
 
 func validTenantSlug(s string) bool {
-	if len(s) < 2 || len(s) > 63 {
-		return false
-	}
-	for i := 0; i < len(s); i++ {
-		c := s[i]
-		lowerAlphaNum := (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9')
-		if i == 0 && !lowerAlphaNum {
-			return false
-		}
-		if !lowerAlphaNum && c != '-' {
-			return false
-		}
-	}
-	return true
+	_, err := domain.ParseTenantSlug(s)
+	return err == nil
 }
 
 func validateEndpointFields(pattern string, fields map[string]json.RawMessage, q request) error {
@@ -388,12 +376,11 @@ func (s *Service) queue(ctx context.Context, tx pgx.Tx, u identity, kind, token 
 	return e
 }
 func normalizedEmail(e string) (string, error) {
-	e = strings.ToLower(strings.TrimSpace(e))
-	a, err := mail.ParseAddress(e)
-	if err != nil || a.Address != e || len(e) > 254 {
+	ne, err := domain.ParseNormalizedEmail(e)
+	if err != nil {
 		return "", bad("invalid_email")
 	}
-	return e, nil
+	return ne.String(), nil
 }
 func hashPassword(p string) (string, error) {
 	if e := passwordPolicy(p); e != nil {

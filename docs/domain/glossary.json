@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0.0",
+  "volume": "03-domain-driven-design",
+  "bounded_contexts": [
+    {"id": "BC-CRED", "name": "Credential & Primary Auth Core", "owner": "NVUTO-Auth"},
+    {"id": "BC-PROTO", "name": "OAuth2/OIDC Protocol Plane (Ory Hydra OSS on PostgreSQL 18)", "owner": "StratoID"},
+    {"id": "BC-BFF", "name": "Browser Session & Edge BFF", "owner": "StratoID"},
+    {"id": "BC-AUTHZ", "name": "Fine-Grained ReBAC Authorization (SpiceDB)", "owner": "StratoID"},
+    {"id": "BC-FED", "name": "Enterprise Federation & Provisioning", "owner": "StratoID"},
+    {"id": "BC-AUDIT", "name": "Immutable Security Audit & Transactional Outbox", "owner": "NVUTO-Auth"}
+  ],
+  "terms": [
+    {
+      "term": "Tenant",
+      "context": "BC-CRED",
+      "definition": "Isolated workspace boundary identified by immutable UUID and lowercase slug.",
+      "go_type": "domain.Tenant",
+      "openapi_schema": "",
+      "sql_tables": ["auth_tenants"],
+      "sql_columns": ["slug", "active"]
+    },
+    {
+      "term": "User",
+      "context": "BC-CRED",
+      "definition": "Tenant-scoped identity principal with immutable UUIDv4/v7 subject_id, lowercase normalized email, and monotonic credential version.",
+      "go_type": "domain.User",
+      "openapi_schema": "Identity",
+      "sql_tables": ["auth_users"],
+      "sql_columns": ["tenant_id", "email", "password_hash", "version", "mfa_required"]
+    },
+    {
+      "term": "SessionFamily",
+      "context": "BC-CRED",
+      "definition": "Opaque 256-bit bearer session bounded to 7 days with 15-minute access rotation and family-wide refresh-reuse revocation.",
+      "go_type": "domain.SessionFamily",
+      "openapi_schema": "Session",
+      "sql_tables": ["auth_sessions", "auth_refresh"],
+      "sql_columns": ["access_hash", "access_expires", "expires", "restricted", "revoked", "used"]
+    },
+    {
+      "term": "StepUpGrant",
+      "context": "BC-CRED",
+      "definition": "Single-use 5-minute proof bound to principal ID, credential version, and active session_id.",
+      "go_type": "domain.StepUpGrant",
+      "openapi_schema": "Proof",
+      "sql_tables": ["auth_grants"],
+      "sql_columns": ["kind", "version", "expires", "attempts", "session_id"]
+    },
+    {
+      "term": "MFAChallenge",
+      "context": "BC-CRED",
+      "definition": "Short-lived 5-minute challenge grant with a strict 5-attempt budget issued after primary password verification.",
+      "go_type": "service.grant(mfa)",
+      "openapi_schema": "Challenge",
+      "sql_tables": ["auth_grants"],
+      "sql_columns": ["attempts", "expires"]
+    },
+    {
+      "term": "PendingMFAEnrollment",
+      "context": "BC-CRED",
+      "definition": "Isolated pending TOTP secret that never overwrites an active factor until code confirmation.",
+      "go_type": "service.setupMFA",
+      "openapi_schema": "Enrollment",
+      "sql_tables": ["auth_users"],
+      "sql_columns": ["pending_secret", "pending_token", "pending_expires", "pending_attempts", "last_totp_step"]
+    },
+    {
+      "term": "RecoveryCodeSet",
+      "context": "BC-CRED",
+      "definition": "Ten single-use 256-bit opaque recovery credentials stored as SHA-256 hashes.",
+      "go_type": "service.confirmMFA",
+      "openapi_schema": "Recovery",
+      "sql_tables": ["auth_recovery"],
+      "sql_columns": ["user_id", "hash"]
+    },
+    {
+      "term": "WorkspaceInvitation",
+      "context": "BC-CRED",
+      "definition": "Owner-authorized member invitation proving mailbox possession before account activation.",
+      "go_type": "service.invite",
+      "openapi_schema": "Invitation",
+      "sql_tables": ["auth_users", "auth_grants"],
+      "sql_columns": ["verified", "active"]
+    },
+    {
+      "term": "SecurityAuditEntry",
+      "context": "BC-AUDIT",
+      "definition": "Append-only WORM security event committed atomically with credential/session state changes.",
+      "go_type": "service.audit",
+      "openapi_schema": "",
+      "sql_tables": ["auth_audit", "auth_outbox"],
+      "sql_columns": ["actor_id", "target_id", "event", "encrypted_body"]
+    }
+  ]
+}
+
