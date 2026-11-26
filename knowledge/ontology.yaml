@@ -1,0 +1,17 @@
+# NVUTO-Auth Volume 15 — SHA-Pinned Engineering Ontology (GraphRAG 1-2 Hop Schema)
+schema_version: "1.0.0"
+volume: "15-knowledge-engineering"
+pii_indexing_prohibited: true
+entity_types: ["Requirement", "ADR", "CodeSymbol", "TestCase", "Gate", "Contradiction"]
+edges:
+  - {"from": "NVA-V01-STR-01", "rel": "GOVERNED_BY", "to": "ADR-001"}
+  - {"from": "NVA-V01-STR-07", "rel": "GOVERNED_BY", "to": "ADR-004"}
+  - {"from": "ADR-004", "rel": "ENFORCED_BY", "to": "internal/config/features.go:validateHydraPostgreSQL18Only"}
+  - {"from": "internal/config/features.go:validateHydraPostgreSQL18Only", "rel": "VERIFIED_BY", "to": "TestAdversarialStandaloneDowngradeAndADR004Enforcement"}
+  - {"from": "CONTRA-001", "rel": "REMEDIATED_IN", "to": "internal/service/sessions.go:refreshLockQuery"}
+  - {"from": "CONTRA-002", "rel": "REMEDIATED_IN", "to": "internal/service/service.go:validateEndpointFields"}
+  - {"from": "CONTRA-003", "rel": "REMEDIATED_IN", "to": "examples/resource-server/main.go:newResourceHandler"}
+  - {"from": "CONTRA-004", "rel": "REMEDIATED_IN", "to": "internal/service/account.js:refreshSession"}
+  - {"from": "CONTRA-005", "rel": "REMEDIATED_IN", "to": "internal/service/sessions.go:activeSession"}
+  - {"from": "TestAdversarialStandaloneDowngradeAndADR004Enforcement", "rel": "GATES", "to": "G0"}
+
