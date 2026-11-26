@@ -1,0 +1,33 @@
+{
+  "prompt_id": "PROMPT-09",
+  "volume": "09-api-sdk-mcp",
+  "wave": "Wave 3 \u2014 API, Events, AuthZ & Threats",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "80632f9da8e0d11c2984350b3951fcb011350a64",
+  "files_changed": [
+    "sdk/go/nvutoauth/client.go",
+    "sdk/go/nvutoauth/client_test.go",
+    "tools/nvuto-mcp/server.go",
+    "tools/nvuto-mcp/server_test.go",
+    "scripts/check.py",
+    "scripts/package.py"
+  ],
+  "commands_run": [
+    {
+      "cmd": "go test -v ./sdk/... ./examples/... ./tools/nvuto-mcp/...",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/check.py && python scripts/package.py && python scripts/verify_package.py",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "External @stoplight/spectral-cli npm binary not installed locally; OpenAPI 3.1 parity enforced via scripts/check.py and scripts/verify_prd_matrix.py"
+  ],
+  "honesty_tags": {
+    "spectral_cli": "NOT_RUN",
+    "openapi_contract_verifier": "PASS_LOCAL"
+  }
+}
