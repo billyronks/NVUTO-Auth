@@ -1,0 +1,30 @@
+{
+  "prompt_id": "PROMPT-19",
+  "volume": "19-security-testing",
+  "wave": "Wave 5 \u2014 Verification, Delivery & Ops",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "1363c70f460d343ca62cea4f61a1733b4eb6eeca",
+  "files_changed": [
+    "tests/security/oauth_attacks_test.go",
+    "scripts/run_oidf_conformance.sh",
+    "security/pentest-scope.md"
+  ],
+  "commands_run": [
+    {
+      "cmd": "go test -v ./tests/security/...",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/check.py",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "External CREST/OSCP pentest (Gate G7) remains BLOCKED_EXTERNAL; OIDF staging suite remains NOT_RUN (BLK-002)"
+  ],
+  "honesty_tags": {
+    "external_pentest_g7": "BLOCKED_EXTERNAL",
+    "oidf_conformance_g2": "NOT_RUN"
+  }
+}
