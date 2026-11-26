@@ -4,7 +4,7 @@ env=os.environ.copy();env.setdefault('GOMAXPROCS','2');env.setdefault('GOFLAGS',
 env['GOCACHE']=str(root/'.cache/go-build')
 env['GOMODCACHE']=str(root/'.cache/go-mod')
 subprocess.run([sys.executable,'-m','unittest','discover','-s','scripts','-p','test_*.py'],cwd=root,check=True)
-for args in [['gofmt','-w','main.go','internal','examples','deploy/caddy'],['go','mod','tidy'],['go','test','-p','2','./...'],['go','vet','./...'],['go','build','-o','.cache/nvuto-auth.exe','.']]:
+for args in [['gofmt','-w','main.go','internal','examples','deploy/caddy','tests'],['go','mod','tidy'],['go','test','-p','2','./...'],['go','vet','./...'],['go','build','-o','.cache/nvuto-auth.exe','.']]:
  print('Running:', ' '.join(args), flush=True)
  result=subprocess.run(args,cwd=root,env=env)
  if result.returncode: sys.exit(result.returncode)

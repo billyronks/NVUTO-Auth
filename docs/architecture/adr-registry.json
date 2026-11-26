@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "volume": "07-architecture",
+  "adrs": [
+    {
+      "id": "ADR-001",
+      "title": "Standalone MIT Core Module & License Isolation",
+      "status": "ACCEPTED",
+      "enforcing_rules": ["tests/architecture:TestUnidirectionalPackageDependencies", "scripts/verify_prd_matrix.py"]
+    },
+    {
+      "id": "ADR-002",
+      "title": "Explicit Feature-Flag Isolation Between Standalone MIT and StratoID Enterprise Mode",
+      "status": "ACCEPTED",
+      "enforcing_rules": ["internal/config:TestStandaloneMITDefaultsRequireZeroEnterpriseBrokers"]
+    },
+    {
+      "id": "ADR-003",
+      "title": "Immutable UUID Subject Identity & Canonical Lowercase Email",
+      "status": "ACCEPTED",
+      "enforcing_rules": ["internal/domain:TestDomainValueObjectsAndImmutableSubjectRegistry"]
+    },
+    {
+      "id": "ADR-004",
+      "title": "Ory Hydra OSS Strictly on Supported PostgreSQL 18 — Never YugabyteDB",
+      "status": "ACCEPTED_HARD_LAW",
+      "enforcing_rules": ["internal/config:TestAdversarialStandaloneDowngradeAndADR004Enforcement", "scripts/verify_adr_fitness.py:check_adr004_manifests"]
+    },
+    {
+      "id": "ADR-005",
+      "title": "SpiceDB ReBAC Authorization PDP Boundary in Enterprise Mode",
+      "status": "ACCEPTED",
+      "enforcing_rules": ["internal/config:TestEnterpriseModeValidPostgreSQL18HydraAndSpiceDB"]
+    },
+    {
+      "id": "ADR-006",
+      "title": "Bearer-Only Standalone API vs __Host- Cookie Enterprise BFF",
+      "status": "ACCEPTED",
+      "enforcing_rules": ["internal/service:TestProxyTrustAndCookieRejection", "scripts/verify_prd_matrix.py"]
+    },
+    {
+      "id": "ADR-007",
+      "title": "Transactional AES-256-GCM Encrypted Outbox with Key-ID AAD",
+      "status": "ACCEPTED",
+      "enforcing_rules": ["internal/service:TestCryptographicFloorsAndConstantTimeInvariants"]
+    },
+    {
+      "id": "ADR-008",
+      "title": "Least-Privilege PostgreSQL 18 Runtime Role & WORM Audit Table",
+      "status": "ACCEPTED",
+      "enforcing_rules": ["tests/architecture:TestProductionNetworkAndLeastPrivilegeBoundaries"]
+    },
+    {
+      "id": "ADR-009",
+      "title": "Provider-Neutral Claims Normalization & 27-Claim Ambiguity Guard",
+      "status": "ACCEPTED",
+      "enforcing_rules": ["scripts/verify_adr_fitness.py:check_adr_registry"]
+    },
+    {
+      "id": "ADR-010",
+      "title": "Local Scripts & Jenkins CI Runners — Zero New GitHub Actions Workflows",
+      "status": "ACCEPTED_HARD_LAW",
+      "enforcing_rules": ["scripts/verify_adr_fitness.py:check_adr010_workflows"]
+    },
+    {
+      "id": "ADR-DI-001",
+      "title": "Dual-Surface UI Strategy (Zero-Dependency /account vs Atlas+Radix StratoID Console)",
+      "status": "ACCEPTED",
+      "enforcing_rules": ["scripts/verify_adr_fitness.py:check_dual_surface_ui"]
+    }
+  ]
+}
