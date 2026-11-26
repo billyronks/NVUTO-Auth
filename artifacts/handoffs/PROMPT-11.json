@@ -1,0 +1,31 @@
+{
+  "prompt_id": "PROMPT-11",
+  "volume": "11-identity-rbac",
+  "wave": "Wave 3 \u2014 API, Events, AuthZ & Threats",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "e26929fdae462829bb6c20b1a4df7e490f2b4b73",
+  "files_changed": [
+    "internal/authz/claims.go",
+    "internal/authz/authz_test.go",
+    "authz/schema.zed",
+    "scripts/package.py"
+  ],
+  "commands_run": [
+    {
+      "cmd": "go test -v ./internal/authz/...",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/check.py && python scripts/package.py && python scripts/verify_package.py",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "StratoID/platform/tenancy/authentik_access.go sibling repo wiring and zed CLI binary remain BLOCKED_EXTERNAL/NOT_RUN locally; ClaimsNormalizer and schema.zed AST checks verified in internal/authz"
+  ],
+  "honesty_tags": {
+    "stratoid_sibling_repo": "BLOCKED_EXTERNAL",
+    "zed_cli": "NOT_RUN"
+  }
+}

@@ -57,7 +57,12 @@
       "status": "PASSED",
       "commit_sha": "ec162877fe87c514c8d23e11675da6089f489e22",
       "handoff": "artifacts/handoffs/PROMPT-10.json"
+    },
+    "PROMPT-11": {
+      "status": "PASSED",
+      "commit_sha": "e26929fdae462829bb6c20b1a4df7e490f2b4b73",
+      "handoff": "artifacts/handoffs/PROMPT-11.json"
     }
   },
-  "next_prompt": "PROMPT-11"
+  "next_prompt": "PROMPT-12"
 }
