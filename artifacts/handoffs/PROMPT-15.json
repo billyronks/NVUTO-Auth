@@ -1,0 +1,36 @@
+{
+  "prompt_id": "PROMPT-15",
+  "volume": "15-knowledge-engineering",
+  "wave": "Wave 4 \u2014 Agentic & Knowledge Plane",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "60ff8232584918ce970ef88d8e8cc508dfd1dc56",
+  "files_changed": [
+    "knowledge/ontology.yaml",
+    "scripts/build_knowledge_index.py",
+    "tests/knowledge/test_retrieval_groundedness.py",
+    "scripts/test_knowledge_index.py",
+    "scripts/package.py"
+  ],
+  "commands_run": [
+    {
+      "cmd": "python scripts/build_knowledge_index.py --verify-links",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python tests/knowledge/test_retrieval_groundedness.py",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/check.py && python scripts/package.py && python scripts/verify_package.py",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "External dense embedding GPU vector service not required for deterministic SHA-pinned BM25 + 1-2 hop ontology verification"
+  ],
+  "honesty_tags": {
+    "external_vector_db": "NOT_RUN",
+    "citation_groundedness": "PASS_LOCAL"
+  }
+}
