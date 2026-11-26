@@ -1,0 +1,35 @@
+# NVUTO-Auth Volume 12 — STRIDE + LINDDUN Threat Model Register (T-01..T-30)
+schema_version: "1.0.0"
+volume: "12-threat-modelling"
+threats:
+  - {"id": "T-01", "category": "Spoofing", "title": "Credential stuffing against /login", "test": "internal/security:TestRateBucketsDualKeyRotationAndLogScrubbing"}
+  - {"id": "T-02", "category": "Spoofing", "title": "Unsigned or alg:none JWT forgery", "test": "internal/security:TestRateBucketsDualKeyRotationAndLogScrubbing"}
+  - {"id": "T-03", "category": "Spoofing", "title": "Cross-origin WebAuthn passkey phishing", "test": "internal/service:TestCeremonySingleUseOriginRPIDAndCloneDefense"}
+  - {"id": "T-04", "category": "Spoofing", "title": "Forged X-Forwarded-For / X-User-ID headers", "test": "internal/service:TestProxyTrustAndCookieRejection"}
+  - {"id": "T-05", "category": "Spoofing", "title": "Ambient browser cookie CSRF against standalone API", "test": "internal/service:TestProxyTrustAndCookieRejection"}
+  - {"id": "T-06", "category": "Tampering", "title": "AES-256-GCM key-ID prefix swap on MFA secret", "test": "internal/service:TestCryptographicFloorsAndConstantTimeInvariants"}
+  - {"id": "T-07", "category": "Tampering", "title": "Audit table row modification or deletion by runtime role", "test": "internal/service:TestMigrationsAlignWithEmbeddedSchemaAndFailClosedOnRollback"}
+  - {"id": "T-08", "category": "Tampering", "title": "Webhook body modification or >5m replay", "test": "internal/outbox:TestBackoffJitterDeadLetterWebhookHMACAndCircuitBreaker"}
+  - {"id": "T-09", "category": "Tampering", "title": "Unknown JSON field injection / mass assignment", "test": "internal/service:TestStrictRequestsAndBrowserHeaders"}
+  - {"id": "T-10", "category": "Tampering", "title": "BFF __Host- cookie Domain/Path downgrade", "test": "internal/bff:TestRFC10017HostCookieAndCSRFInvariants"}
+  - {"id": "T-11", "category": "Repudiation", "title": "Unlogged privileged password or MFA change", "test": "internal/service:TestRefreshReuseTransitionsToFamilyRevokedAndAudits"}
+  - {"id": "T-12", "category": "Repudiation", "title": "Out-of-order stale saga event undoing revocation", "test": "internal/saga:TestChaosMidBatchCrashRecoveryAndMonotonicVersionGuard"}
+  - {"id": "T-13", "category": "InformationDisclosure", "title": "Raw password, token, MFA seed, or email in logs", "test": "internal/security:TestRateBucketsDualKeyRotationAndLogScrubbing"}
+  - {"id": "T-14", "category": "InformationDisclosure", "title": "Account enumeration via forgot-password / register", "test": "internal/service:TestFlowStateMachineRejectsIllegalTransitionsWithoutEnumeration"}
+  - {"id": "T-15", "category": "InformationDisclosure", "title": "Diagnostic MCP leaking PII or otpauth secret", "test": "tools/nvuto-mcp:TestReadOnlyMCPBlocksMutationsCrossTenantAndSecretLeaks"}
+  - {"id": "T-16", "category": "InformationDisclosure", "title": "Plaintext outbox email retained post-delivery", "test": "internal/outbox:TestBackoffJitterDeadLetterWebhookHMACAndCircuitBreaker"}
+  - {"id": "T-17", "category": "InformationDisclosure", "title": "localStorage/sessionStorage token theft via XSS", "test": "internal/bff:TestRFC10017HostCookieAndCSRFInvariants"}
+  - {"id": "T-18", "category": "DenialOfService", "title": "73+ byte bcrypt truncation / oversized payload DoS", "test": "internal/service:TestCONTRA002StrictOpenAPIDecodeValidation"}
+  - {"id": "T-19", "category": "DenialOfService", "title": "Upstream 503 collapsed into 401 mass logout storm", "test": "examples/resource-server:TestResourceServerPreserves503AndFailsClosed"}
+  - {"id": "T-20", "category": "DenialOfService", "title": "Concurrent tab refresh causing false family revocation", "test": "internal/service:TestRefreshReuseTransitionsToFamilyRevokedAndAudits"}
+  - {"id": "T-21", "category": "ElevationOfPrivilege", "title": "Cross-tenant horizontal IDOR by workspace owner", "test": "internal/authz:TestClaimsNormalizer27ClaimGuardAndCrossTenantIDORDefense"}
+  - {"id": "T-22", "category": "ElevationOfPrivilege", "title": "27-claim ambiguity confusion across IdP migration", "test": "internal/authz:TestClaimsNormalizer27ClaimGuardAndCrossTenantIDORDefense"}
+  - {"id": "T-23", "category": "ElevationOfPrivilege", "title": "Password-only step-up bypassing enrolled MFA", "test": "internal/service:TestStepUpFiveMinuteSessionAndFactorBinding"}
+  - {"id": "T-24", "category": "ElevationOfPrivilege", "title": "Replayed refresh token extending stolen session", "test": "internal/service:TestRefreshReuseTransitionsToFamilyRevokedAndAudits"}
+  - {"id": "T-25", "category": "ElevationOfPrivilege", "title": "PKCE plain downgrade or Implicit OAuth2 flow", "test": "sdk/go/nvutoauth:TestSDKClient503PreservationAndRFC9700Guards"}
+  - {"id": "T-26", "category": "ElevationOfPrivilege", "title": "Host clock skew extending expired session", "test": "internal/service:TestCONTRA001RefreshUsesDatabaseClockPredicate"}
+  - {"id": "T-27", "category": "LINDDUN-Linkability", "title": "Cross-tenant email correlation via recycled subject_id", "test": "internal/domain:TestDomainValueObjectsAndImmutableSubjectRegistry"}
+  - {"id": "T-28", "category": "LINDDUN-Identifiability", "title": "Unredacted email in webhook or MCP telemetry", "test": "tools/nvuto-mcp:TestReadOnlyMCPBlocksMutationsCrossTenantAndSecretLeaks"}
+  - {"id": "T-29", "category": "LINDDUN-NonCompliance", "title": "Standalone MIT deployment forced onto enterprise brokers", "test": "internal/config:TestStandaloneMITDefaultsRequireZeroEnterpriseBrokers"}
+  - {"id": "T-30", "category": "LINDDUN-NonCompliance", "title": "Ory Hydra OSS pointed at YugabyteDB (ADR-004 violation)", "test": "internal/config:TestAdversarialStandaloneDowngradeAndADR004Enforcement"}
+
