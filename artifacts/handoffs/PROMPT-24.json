@@ -1,0 +1,30 @@
+{
+  "prompt_id": "PROMPT-24",
+  "volume": "24-standards-compliance",
+  "wave": "Wave 5 \u2014 Verification, Delivery & Ops",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "2064ec2f4e00b36b1cfa95176834ea3293334a4c",
+  "files_changed": [
+    "compliance/control-matrix.yaml",
+    "scripts/verify_compliance_matrix.py",
+    "scripts/test_compliance_matrix.py"
+  ],
+  "commands_run": [
+    {
+      "cmd": "C:\\Python314\\python.exe scripts/verify_compliance_matrix.py",
+      "exit_code": 0
+    },
+    {
+      "cmd": "C:\\Python314\\python.exe scripts/check.py --no-mutate",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "All 22 regulatory/assurance frameworks strictly marked ALIGNED_UNAUDITED pending accredited assessor audit"
+  ],
+  "honesty_tags": {
+    "external_accredited_audits": "BLOCKED_EXTERNAL",
+    "compliance_posture": "ALIGNED_UNAUDITED"
+  }
+}
