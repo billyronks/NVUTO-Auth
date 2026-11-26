@@ -472,4 +472,12 @@ func TestPublicLifecycle(t *testing.T) {
 		h.expect(401, "POST", "refresh", map[string]string{"refresh_token": token(v, "refresh_token")}, "")
 	})
 
+	t.Run("refresh-uses-database-clock-not-host-clock", func(t *testing.T) {
+		h.t = t
+		u, slug := h.user("member")
+		v := h.login(u, slug)
+		h.sql("UPDATE auth_sessions SET expires=clock_timestamp()-interval '1 second' WHERE user_id=$1", u.ID)
+		h.expect(401, "POST", "refresh", map[string]string{"refresh_token": token(v, "refresh_token")}, "")
+	})
+
 }

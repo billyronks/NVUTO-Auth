@@ -34,6 +34,9 @@ func (s *Service) issue(ctx context.Context, tx pgx.Tx, u identity, session stri
 	}
 	return map[string]any{"access_token": access, "refresh_token": refresh, "token_type": "Bearer", "expires_in": ttl, "session_id": session, "mfa_enrollment_required": u.MFARequired && u.Secret == "", "user": safeUser(u)}, nil
 }
+
+const refreshLockQuery = "SELECT rt.used,ss.revoked,ss.version,ss.expires<=clock_timestamp() FROM auth_refresh rt JOIN auth_sessions ss ON ss.id=rt.session_id WHERE rt.hash=$1 FOR UPDATE OF ss,rt"
+
 func (s *Service) refresh(w http.ResponseWriter, r *http.Request) (any, error) {
 	q, e := decode(r)
 	if e != nil {
@@ -55,14 +58,13 @@ func (s *Service) refresh(w http.ResponseWriter, r *http.Request) (any, error) {
 		if !valid(u) || (u.MFARequired && u.Secret == "") {
 			return nil, denied
 		}
-		var used, revoked bool
+		var used, revoked, expired bool
 		var version int
-		var expires time.Time
-		e = tx.QueryRow(r.Context(), "SELECT rt.used,ss.revoked,ss.version,ss.expires FROM auth_refresh rt JOIN auth_sessions ss ON ss.id=rt.session_id WHERE rt.hash=$1 FOR UPDATE OF ss,rt", digest(q.RefreshToken)).Scan(&used, &revoked, &version, &expires)
+		e = tx.QueryRow(r.Context(), refreshLockQuery, digest(q.RefreshToken)).Scan(&used, &revoked, &version, &expired)
 		if e != nil {
 			return nil, denied
 		}
-		if revoked || version != u.Version || time.Now().After(expires) {
+		if revoked || version != u.Version || expired {
 			return nil, denied
 		}
 		if used {

@@ -117,15 +117,109 @@ func decode(r *http.Request) (request, error) {
 	if allowed == "" {
 		allowed = "tenant email name password new_password code recovery_code token refresh_token proof user_id state"
 	}
-	for key := range fields {
+	for key, val := range fields {
 		if !strings.Contains(" "+allowed+" ", " "+key+" ") {
+			return q, bad("invalid_request")
+		}
+		if len(val) < 2 || val[0] != '"' {
 			return q, bad("invalid_request")
 		}
 	}
 	if json.Unmarshal(raw, &q) != nil {
 		return q, bad("invalid_request")
 	}
+	if err := validateEndpointFields(r.Pattern, fields, q); err != nil {
+		return q, err
+	}
 	return q, nil
+}
+
+func validTenantSlug(s string) bool {
+	if len(s) < 2 || len(s) > 63 {
+		return false
+	}
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		lowerAlphaNum := (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9')
+		if i == 0 && !lowerAlphaNum {
+			return false
+		}
+		if !lowerAlphaNum && c != '-' {
+			return false
+		}
+	}
+	return true
+}
+
+func validateEndpointFields(pattern string, fields map[string]json.RawMessage, q request) error {
+	for _, s := range []string{q.Tenant, q.Email, q.Name, q.Password, q.NewPassword, q.Code, q.RecoveryCode, q.Token, q.RefreshToken, q.Proof, q.UserID, q.State} {
+		if !utf8.ValidString(s) || strings.ContainsRune(s, 0) || len(s) > 256 {
+			return bad("invalid_request")
+		}
+	}
+	if utf8.RuneCountInString(q.Name) > 120 {
+		return bad("name_too_long")
+	}
+	if pattern == "" {
+		return nil
+	}
+	has := func(k string) bool { _, ok := fields[k]; return ok }
+	switch pattern {
+	case "POST /api/v1/auth/register":
+		if !has("tenant") || !validTenantSlug(q.Tenant) {
+			return bad("invalid_tenant")
+		}
+		if _, e := normalizedEmail(q.Email); e != nil {
+			return e
+		}
+		return checkPasswordField(q.Password, true)
+	case "POST /api/v1/auth/resend-verification", "POST /api/v1/auth/forgot-password":
+		if !has("tenant") || !validTenantSlug(q.Tenant) {
+			return bad("invalid_tenant")
+		}
+		_, e := normalizedEmail(q.Email)
+		return e
+	case "POST /api/v1/auth/login":
+		if !has("tenant") || !validTenantSlug(q.Tenant) {
+			return bad("invalid_tenant")
+		}
+		if _, e := normalizedEmail(q.Email); e != nil {
+			return e
+		}
+		return checkPasswordField(q.Password, false)
+	case "POST /api/v1/auth/step-up":
+		return checkPasswordField(q.Password, false)
+	case "POST /api/v1/auth/reset-password", "POST /api/v1/auth/change-password", "POST /api/v1/auth/invitations/accept":
+		return checkPasswordField(q.NewPassword, true)
+	case "POST /api/v1/auth/invitations":
+		_, e := normalizedEmail(q.Email)
+		return e
+	case "POST /api/v1/auth/admin/mfa-reset":
+		if _, e := uuid.Parse(q.UserID); e != nil {
+			return bad("invalid_user_id")
+		}
+	case "POST /api/v1/auth/admin/user-state":
+		if _, e := uuid.Parse(q.UserID); e != nil {
+			return bad("invalid_user_id")
+		}
+		if q.State != "active" && q.State != "disabled" {
+			return bad("invalid_user_state")
+		}
+	}
+	return nil
+}
+
+func checkPasswordField(pw string, enforceMin bool) error {
+	if pw == "" || len(pw) > 72 {
+		if enforceMin {
+			return bad("password_policy")
+		}
+		return bad("invalid_request")
+	}
+	if enforceMin && passwordPolicy(pw) != nil {
+		return bad("password_policy")
+	}
+	return nil
 }
 
 func (s *Service) wrap(fn endpoint) http.HandlerFunc {
@@ -305,7 +399,7 @@ func hashPassword(p string) (string, error) {
 	if e := passwordPolicy(p); e != nil {
 		return "", bad("password_policy")
 	}
-	b, e := bcrypt.GenerateFromPassword([]byte(p), 12)
+	b, e := bcrypt.GenerateFromPassword([]byte(p), bcryptMinCost)
 	return string(b), e
 }
 func safeUser(u identity) any {

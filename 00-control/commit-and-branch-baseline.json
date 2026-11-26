@@ -69,11 +69,11 @@
   ],
   "contradictions_live_audit": {
     "CONTRA-001": {
-      "status": "OPEN",
+      "status": "REMEDIATED",
       "anchor": "internal/service/sessions.go"
     },
     "CONTRA-002": {
-      "status": "OPEN",
+      "status": "REMEDIATED",
       "anchor": "internal/service/service.go"
     },
     "CONTRA-003": {

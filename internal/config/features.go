@@ -153,4 +153,3 @@ func containsControl(s string) bool {
 	}
 	return false
 }
-
