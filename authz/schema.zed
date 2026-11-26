@@ -1,0 +1,34 @@
+definition user {}
+
+definition agent {
+	relation delegator: user
+}
+
+definition platform {
+	relation operator: user
+}
+
+definition organization {
+	relation platform: platform
+	relation admin: user
+	relation member: user
+	permission manage = admin
+	permission view = admin + member
+}
+
+definition workspace {
+	relation org: organization
+	relation owner: user
+	relation member: user | agent#delegator
+	permission administer = owner
+	permission access = owner + member
+}
+
+definition resource {
+	relation tenant_workspace: workspace
+	relation writer: user
+	relation reader: user | agent#delegator
+	permission mutate = (writer + tenant_workspace->administer) & tenant_workspace->access
+	permission read = (reader + writer + tenant_workspace->access) & tenant_workspace->access
+}
+
