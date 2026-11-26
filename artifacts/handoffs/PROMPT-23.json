@@ -1,0 +1,30 @@
+{
+  "prompt_id": "PROMPT-23",
+  "volume": "23-traceability-evidence",
+  "wave": "Wave 5 \u2014 Verification, Delivery & Ops",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "c391d4db468420a124326c9e9b3b559a8f3f8f5c",
+  "files_changed": [
+    "internal/audit/worm.go",
+    "internal/audit/worm_test.go",
+    "scripts/generate_evidence_bundle.py"
+  ],
+  "commands_run": [
+    {
+      "cmd": "go test -v ./internal/audit/...",
+      "exit_code": 0
+    },
+    {
+      "cmd": "C:\\Python314\\python.exe scripts/generate_evidence_bundle.py --verify",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "Cloud S3 Object Lock / GCS Bucket Lock requires staging cloud credentials (BLOCKED_EXTERNAL)"
+  ],
+  "honesty_tags": {
+    "cloud_worm_bucket_lock": "BLOCKED_EXTERNAL",
+    "local_worm_hash_chain": "PASS_LOCAL"
+  }
+}
