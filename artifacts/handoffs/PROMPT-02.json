@@ -1,0 +1,45 @@
+{
+  "prompt_id": "PROMPT-02",
+  "volume": "02-trd-quality-attributes",
+  "wave": "Wave 1 \u2014 Core Engine Hardening",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "b8b7ef37ffdb89883d62a2f0fea3e2e6b3bd4e12",
+  "files_changed": [
+    "internal/service/sessions.go",
+    "internal/service/service.go",
+    "internal/service/crypto.go",
+    "internal/service/crypto_test.go",
+    "internal/service/integration_test.go",
+    "examples/resource-server/main.go",
+    "examples/resource-server/main_test.go",
+    "00-control/commit-and-branch-baseline.json"
+  ],
+  "commands_run": [
+    {
+      "cmd": "go test -count=3 ./internal/service/... ./examples/...",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/check.py",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/package.py && python scripts/verify_package.py",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "contradictions_closed": [
+    "CONTRA-001",
+    "CONTRA-002",
+    "CONTRA-003"
+  ],
+  "unresolved_risks": [
+    "Local Windows toolchain is go1.27.3 windows/386 (-race requires 64-bit linux/windows amd64 runner)",
+    "P06 matched-hardware TPS benchmark remains NOT_RUN (BLK-004)"
+  ],
+  "honesty_tags": {
+    "race_detector_windows_386": "NOT_RUN",
+    "matched_hardware_benchmark": "NOT_RUN"
+  }
+}
