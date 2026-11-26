@@ -1,0 +1,31 @@
+{
+  "prompt_id": "PROMPT-30",
+  "volume": "30-agent-instructions",
+  "wave": "Wave 6 \u2014 Governance, Ecosystem & GA",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "1d860f7c7fd2a820aa6a1470fa03bfb273265de0",
+  "files_changed": [
+    "docs/agents/AGENTS.canonical.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    ".cursor/rules/nvuto.mdc",
+    "scripts/doctor.py",
+    "scripts/verify_agent_instructions.py",
+    "scripts/package.py"
+  ],
+  "commands_run": [
+    {
+      "cmd": "C:\\Python314\\python.exe scripts/doctor.py",
+      "exit_code": 0
+    },
+    {
+      "cmd": "C:\\Python314\\python.exe scripts/verify_agent_instructions.py",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [],
+  "honesty_tags": {
+    "cross_agent_instructions": "PASS_LOCAL"
+  }
+}
