@@ -1,0 +1,24 @@
+{
+  "prompt_id": "PROMPT-29",
+  "volume": "29-adr-rfc",
+  "wave": "Wave 6 \u2014 Governance, Ecosystem & GA",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "2b74cf181c2f258f4583f8f890dd6145b4d86f04",
+  "files_changed": [
+    "docs/adr/TEMPLATE.md",
+    "docs/rfc/TEMPLATE.md",
+    "docs/adr/exceptions-register.json",
+    "scripts/check_adr_rfc.py"
+  ],
+  "commands_run": [
+    {
+      "cmd": "C:\\Python314\\python.exe scripts/check_adr_rfc.py --verify-all",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [],
+  "honesty_tags": {
+    "adr_rfc_governance": "PASS_LOCAL"
+  }
+}
