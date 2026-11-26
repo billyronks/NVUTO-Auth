@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/tls"
 	"fmt"
+	"github.com/billyronks/NVUTO-Auth/internal/outbox"
 	"github.com/jackc/pgx/v5"
 	"net"
 	"net/mail"
@@ -16,8 +17,9 @@ func (s *Service) DeliverOne(ctx context.Context) (bool, error) {
 	done := false
 	_, err := transact(ctx, s.DB, func(tx pgx.Tx) (any, error) {
 		var id int64
+		var attempts int
 		var recipient, body string
-		e := tx.QueryRow(ctx, "SELECT id,recipient,encrypted_body FROM auth_outbox WHERE delivered_at IS NULL AND attempts<10 AND next_attempt<=now() ORDER BY id FOR UPDATE SKIP LOCKED LIMIT 1").Scan(&id, &recipient, &body)
+		e := tx.QueryRow(ctx, "SELECT id,recipient,encrypted_body,attempts FROM auth_outbox WHERE delivered_at IS NULL AND attempts<10 AND next_attempt<=clock_timestamp() ORDER BY id FOR UPDATE SKIP LOCKED LIMIT 1").Scan(&id, &recipient, &body, &attempts)
 		if e == pgx.ErrNoRows {
 			return nil, nil
 		}
@@ -30,10 +32,10 @@ func (s *Service) DeliverOne(ctx context.Context) (bool, error) {
 			e = s.sendMail(ctx, recipient, text)
 		}
 		if e != nil {
-			_, err := tx.Exec(ctx, "UPDATE auth_outbox SET attempts=attempts+1,next_attempt=now()+interval '1 minute' * LEAST(60,power(2,attempts)::int) WHERE id=$1", id)
+			_, err := tx.Exec(ctx, "UPDATE auth_outbox SET attempts=attempts+1,next_attempt=clock_timestamp()+$2*interval '1 second' WHERE id=$1", id, outbox.BackoffSeconds(attempts))
 			return nil, err
 		}
-		_, e = tx.Exec(ctx, "UPDATE auth_outbox SET delivered_at=now(),encrypted_body='' WHERE id=$1", id)
+		_, e = tx.Exec(ctx, "UPDATE auth_outbox SET delivered_at=clock_timestamp(),encrypted_body='' WHERE id=$1", id)
 		return nil, e
 	})
 	return done, err
