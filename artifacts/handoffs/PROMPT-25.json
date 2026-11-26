@@ -1,0 +1,24 @@
+{
+  "prompt_id": "PROMPT-25",
+  "volume": "25-data-governance",
+  "wave": "Wave 6 \u2014 Governance, Ecosystem & GA",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "ed5ad79c3057a01b4bf86f9bf2e071d1c0989a5c",
+  "files_changed": [
+    "internal/privacy/dsar.go",
+    "internal/privacy/dsar_test.go"
+  ],
+  "commands_run": [
+    {
+      "cmd": "go test -v ./internal/privacy/...",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "Cross-region cloud storage bucket replication rules require staging cloud IAM verification (BLOCKED_EXTERNAL)"
+  ],
+  "honesty_tags": {
+    "dsar_and_tombstone_erasure": "PASS_LOCAL"
+  }
+}
