@@ -426,6 +426,7 @@ func (s *Service) Routes() http.Handler {
 	})
 	m.HandleFunc("GET /account", accountPage)
 	m.HandleFunc("GET /account.js", accountScript)
+	m.HandleFunc("GET /account.css", accountStyle)
 	return m
 }
 

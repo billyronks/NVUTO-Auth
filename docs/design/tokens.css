@@ -1,0 +1,17 @@
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f8fafc;
+  --color-border: #475569;
+  --color-text: #0f172a;
+  --color-text-muted: #334155;
+  --color-primary: #1d4ed8;
+  --color-primary-contrast: #ffffff;
+  --color-danger: #b91c1c;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --focus-ring: 3px solid #1d4ed8;
+  --focus-offset: 2px;
+}

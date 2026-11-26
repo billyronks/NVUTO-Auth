@@ -11,7 +11,7 @@ async function call(path, body, method = "POST") {
 function credentials(data) { if (data.access_token) {access = data.access_token; refresh = data.refresh_token; challenge = "";} }
 function button(id, fn) {document.querySelector("#"+id).addEventListener("click",async()=>{try {const data=await fn(); credentials(data); status.textContent=data.message || "Done";} catch(e){status.textContent=e.message;}});}
 button("login", async()=>{const data = challenge ? await call("mfa/verify", {token:challenge, code:value("code"),recovery_code:value("recovery_code")}) : await call("login", {tenant:value("tenant"),email:value("email"),password:value("password")}); if(data.mfa_required){challenge=data.challenge;return {message:"Enter your authenticator code and select Sign in again."};} form.elements.namedItem("password").value="";if(data.mfa_enrollment_required)data.message="MFA re-enrollment is required. Enter your password and select Set up MFA.";return data;});
-button("register",()=>call("register",{tenant:value("tenant"),email:value("email"),password:value("password")}));
+button("register",()=>call("register",{tenant:value("tenant"),email:value("email"),password:value("password"),...(value("name")?{name:value("name")}:{})}));
 button("forgot",()=>call("forgot-password",{tenant:value("tenant"),email:value("email")}));
 button("verify-resend",()=>call("resend-verification",{tenant:value("tenant"),email:value("email")}));
 button("complete",async()=>{const action=fragment.get("action");const path={verify:"verify-email",reset:"reset-password",invite:"invitations/accept"}[action];if(!path)throw Error("Open the link from your account email first.");const data=await call(path,{token:fragment.get("token"),...(action==="verify"?{}:{new_password:value("new_password")})});fragment.delete("token");form.elements.namedItem("password").value="";return data;});
@@ -28,7 +28,10 @@ button("change",async()=>{const data=await call("change-password",{proof:await p
 button("sessions",async()=>{const data=await call("sessions",null,"GET");security.textContent=JSON.stringify(data,null,2);return {message:"Your active sessions."};});
 button("others",()=>call("sessions/revoke-others"));
 button("revoke",()=>call("sessions/"+encodeURIComponent(value("session_id")),{},"DELETE"));
-button("invite",async()=>{const data=await call("invitations",{email:value("invite_email"),proof:await proof()});form.elements.namedItem("invite_id").value=data.user_id;return {message:"Invitation queued for email delivery."};});
+button("invite",async()=>{const data=await call("invitations",{email:value("invite_email"),...(value("invite_name")?{name:value("invite_name")}:{}),proof:await proof()});form.elements.namedItem("invite_id").value=data.user_id;return {message:"Invitation queued for email delivery."};});
 button("resend",async()=>call("invitations/"+encodeURIComponent(value("invite_id"))+"/resend",{proof:await proof()}));
 button("cancel",async()=>call("invitations/"+encodeURIComponent(value("invite_id")),{proof:await proof()},"DELETE"));
+button("admin-mfa-reset",async()=>call("admin/mfa-reset",{user_id:value("target_user_id"),proof:await proof()}));
+button("admin-disable",async()=>call("admin/user-state",{user_id:value("target_user_id"),state:"disabled",proof:await proof()}));
+button("admin-enable",async()=>call("admin/user-state",{user_id:value("target_user_id"),state:"active",proof:await proof()}));
 button("clear",()=>{security.textContent="";return {message:"Displayed secrets cleared."};});

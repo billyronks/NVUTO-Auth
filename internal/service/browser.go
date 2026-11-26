@@ -11,6 +11,9 @@ var accountHTML []byte
 //go:embed account.js
 var accountJS []byte
 
+//go:embed account.css
+var accountCSS []byte
+
 func accountPage(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("Cache-Control", "no-store")
@@ -22,4 +25,9 @@ func accountScript(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
 	w.Header().Set("Cache-Control", "no-store")
 	_, _ = w.Write(accountJS)
+}
+func accountStyle(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "text/css; charset=utf-8")
+	w.Header().Set("Cache-Control", "no-store")
+	_, _ = w.Write(accountCSS)
 }
