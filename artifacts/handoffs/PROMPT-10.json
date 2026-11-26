@@ -1,0 +1,31 @@
+{
+  "prompt_id": "PROMPT-10",
+  "volume": "10-events-sagas",
+  "wave": "Wave 3 \u2014 API, Events, AuthZ & Threats",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "ec162877fe87c514c8d23e11675da6089f489e22",
+  "files_changed": [
+    "internal/outbox/outbox.go",
+    "internal/outbox/outbox_test.go",
+    "internal/saga/revocation.go",
+    "internal/saga/revocation_test.go",
+    "internal/service/mail.go"
+  ],
+  "commands_run": [
+    {
+      "cmd": "go test -v ./internal/outbox/... ./internal/saga/... ./internal/service/...",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/check.py && python scripts/package.py && python scripts/verify_package.py",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "Live Ory Hydra and SpiceDB downstream gRPC/REST saga endpoints remain BLOCKED_EXTERNAL until Track A staging deployment"
+  ],
+  "honesty_tags": {
+    "live_hydra_spicedb_endpoints": "BLOCKED_EXTERNAL"
+  }
+}
