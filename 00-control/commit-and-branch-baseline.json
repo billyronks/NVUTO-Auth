@@ -81,7 +81,7 @@
       "anchor": "examples/resource-server/main.go"
     },
     "CONTRA-004": {
-      "status": "OPEN",
+      "status": "REMEDIATED",
       "anchor": "internal/service/account.js"
     },
     "CONTRA-005": {
