@@ -1,0 +1,39 @@
+{
+  "prompt_id": "PROMPT-13",
+  "volume": "13-ai-guardrails",
+  "wave": "Wave 4 \u2014 Agentic & Knowledge Plane",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "d47112ce439543f65ae3e6784751081f30b27270",
+  "files_changed": [
+    "internal/ai/guardrails.go",
+    "internal/ai/guardrails_test.go",
+    "evals/run_46_guardrails_audit.py",
+    "scripts/test_guardrails_audit.py",
+    "00-control/guardrails-contract-registry.json",
+    "compliance/policies/guardrails.rego",
+    "compliance/contracts/",
+    "scripts/package.py"
+  ],
+  "commands_run": [
+    {
+      "cmd": "go test -v ./internal/ai/...",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python evals/run_46_guardrails_audit.py --strict",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/check.py",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "opa CLI binary not installed locally; Rego AST/clause assertions verified via evals/run_46_guardrails_audit.py --strict; external ISO/IEC 42001 & EU AI Act audits remain ALIGNED_UNAUDITED / BLOCKED_EXTERNAL"
+  ],
+  "honesty_tags": {
+    "opa_cli": "NOT_RUN",
+    "iso42001_eu_ai_act_audit": "BLOCKED_EXTERNAL"
+  }
+}
