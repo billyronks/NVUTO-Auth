@@ -1,0 +1,35 @@
+{
+  "prompt_id": "PROMPT-04",
+  "volume": "04-application-flow",
+  "wave": "Wave 2 \u2014 Protocol, BFF & UX",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "13b3ffb74361171a3d7fb6e36fc5af81948fbef3",
+  "files_changed": [
+    "internal/service/flows.go",
+    "internal/service/stepup.go",
+    "internal/service/ceremony.go",
+    "internal/service/mfa.go",
+    "internal/service/flows_test.go"
+  ],
+  "commands_run": [
+    {
+      "cmd": "go test -v ./internal/service/... -run TestFlow|TestStepUp|TestRefreshReuse|TestCeremony",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/check.py",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/package.py && python scripts/verify_package.py",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "Physical hardware WebAuthn authenticator testing remains BLOCKED_EXTERNAL (BLK-003)"
+  ],
+  "honesty_tags": {
+    "physical_webauthn_device": "BLOCKED_EXTERNAL"
+  }
+}
