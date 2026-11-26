@@ -1,0 +1,44 @@
+contract_id: NVUTO-CONTRACT-05-SUPPLY-CHAIN-GITOPS
+version: 1.0.0
+guardrails_enforced: [Sandbox Isolation, CI/CD, GitOps, SLSA, NIST SSDF, CIS Benchmarking]
+sandbox_isolation_contract:
+  upstream_repos_read_only: true
+  mutable_work_confined_to_git_worktree: true
+  ambient_prod_credentials_in_sandbox: false
+  network_egress_default: DENY_EXCEPT_ALLOWLISTED_REGISTRIES
+ci_cd_and_gitops_contract:
+  adr_010_compliance: "Local macOS/Linux scripts + Managed Jenkins ONLY (zero .github/workflows/*)"
+  required_pipeline_stages:
+    - stage: static_and_lint
+      commands: ["python3 scripts/check.py --no-mutate", "golangci-lint run", "gosec ./..."]
+    - stage: test_and_race
+      commands: ["go test -tags=integration -race -count=3 ./..."]
+    - stage: supply_chain_and_sbom
+      commands: ["govulncheck ./...", "trivy fs --format cyclonedx -o sbom.cdx.json .", "gitleaks detect --no-git"]
+    - stage: build_and_sign
+      commands: ["docker build --provenance=true --sbom=true .", "cosign sign --yes $IMAGE_DIGEST"]
+  gitops_reconciliation:
+    controller: ArgoCD
+    drift_policy: AUTO_ALERT_AND_BLOCK_UNTRACKED_PROD_EDITS
+    hydrasql_check: "Reject manifest if hydra DSN != postgresql:// (ADR-004)"
+slsa_provenance_contract:
+  target_level: SLSA_BUILD_L3
+  statement_type: "https://in-toto.io/Statement/v1"
+  predicate_type: "https://slsa.dev/provenance/v1"
+  required_attestations: [builder_id, source_commit_sha, reproducible_build_params, cyclonedx_sbom_digest]
+  current_status: PROPOSED
+nist_ssdf_sp800_218_mapping:
+  PO.1_security_requirements: "Vol 01, Vol 12, Vol 13 Contracts 01-09"
+  PS.1_protect_software: "Signed commits, 2-human CODEOWNERS, Sandbox Isolation"
+  PW.7_review_code: "12-point AI PR Security Review Rubric (Vol 34) + PROMPT-38 Verifier"
+  PW.8_test_code: "TDD/BDD/EDD + -race + Mutation Testing + OIDF Conformance"
+  RV.1_identify_vulns: "govulncheck, Trivy, external pentest (Gate G7)"
+cis_benchmarking_contract:
+  container_cis_docker_k8s:
+    - "CIS 4.1: Non-root user UID 65532 (FROM scratch)"
+    - "CIS 5.12: Read-only root filesystem"
+    - "CIS 5.25: Drop ALL Linux capabilities; allowPrivilegeEscalation=false"
+  postgresql_18_cis:
+    - "CIS PG 3.1: Non-superuser runtime role (nvuto_runtime / hydra_runtime)"
+    - "CIS PG 6.7: TLS 1.3 enforced on all DB connections (sslmode=verify-full)"
+    - "CIS PG 3.2: Separate pgaudit/WORM logging with zero password/token logging"

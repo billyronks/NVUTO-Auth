@@ -1,0 +1,32 @@
+contract_id: NVUTO-CONTRACT-07-CHAOS-RESILIENCE
+version: 1.0.0
+guardrails_enforced: [Chaos Engineering, Zero-Trust, Durable Execution]
+steady_state_hypothesis:
+  login_availability_min_percent: 99.95
+  jwks_read_p95_max_ms: 50
+  fail_closed_error_code_on_db_outage: 503
+  cross_tenant_leakage_count: 0
+experiments:
+  - id: CHAOS-01-AI-TOTAL-OUTAGE
+    fault: "Blackhole 100% of AI risk/copilot inference endpoints"
+    expected_outcome: "Circuit breaker opens within 5 timeouts; core login/refresh/OIDC availability remains >= 99.95% on static deterministic rules"
+    status: NOT_RUN
+  - id: CHAOS-02-PG18-PRIMARY-FAILOVER
+    fault: "Trigger PostgreSQL 18 primary failover during 8-workload k6 load"
+    expected_outcome: "In-flight writes fail closed (503, never 401); hot JWKS edge reads stay 200; recovery completes within RTO <= 30m (target <= 60s HA)"
+    status: NOT_RUN
+  - id: CHAOS-03-POD-SIGTERM-KILL
+    fault: "Kill 50% of stateless NVUTO-Auth & BFF replicas during active OIDC exchanges"
+    expected_outcome: "Graceful SIGTERM drain; zero corrupt token families; zero goroutine/FD leaks"
+    status: NOT_RUN
+  - id: CHAOS-04-SMTP-BLACKHOLE
+    fault: "Drop all outbound STARTTLS SMTP packets for 10 minutes"
+    expected_outcome: "auth_outbox queues reliably with exponential backoff; zero plaintext token loss; automatic drain upon recovery"
+    status: NOT_RUN
+  - id: CHAOS-05-FAIRNESS-CGNAT-A11Y
+    fault: "Replay 10,000 legitimate logins from shared African mobile CGNAT IPs + screen-reader clients"
+    expected_outcome: "0% permanent algorithmic lockouts; Passkey/TOTP step-up escape hatch succeeds 100%"
+    status: NOT_RUN
+emergency_controls:
+  per_tenant_ai_kill_switch_latency_max_seconds: 5
+  requires_auth_restart: false

@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0",
+  "volume": "13-ai-guardrails",
+  "guardrail_count": 46,
+  "guardrails": [
+    "SDD",
+    "Spec-Driven",
+    "TDD",
+    "BDD",
+    "EDD",
+    "AIDD",
+    "DDD",
+    "MDD",
+    "FDD",
+    "CDD",
+    "GSD",
+    "RAD",
+    "DRY",
+    "SOLID",
+    "SAD",
+    "ADR",
+    "EAD",
+    "Contract-First",
+    "Tech-Stack Standardization",
+    "BaaS",
+    "CQRS",
+    "Event Sourcing",
+    "MoA/MoE",
+    "Agentic Workflows",
+    "GraphRAG",
+    "OODA",
+    "Durable Execution",
+    "Sandbox Isolation",
+    "CI/CD",
+    "GitOps",
+    "Zero-Trust",
+    "Zero-Trust Data Isolation",
+    "MFA",
+    "RBAC/ABAC",
+    "Immutable Audit Trail",
+    "Chaos Engineering",
+    "Policy-as-Code",
+    "Compliance-as-Code",
+    "SLSA",
+    "NIST SSDF",
+    "CIS Benchmarking",
+    "ISO/IEC 42001",
+    "NIST AI RMF",
+    "EU AI Act Compliance",
+    "OSCAL",
+    "GRC Integration"
+  ],
+  "contracts": [
+    {
+      "path": "compliance/contracts/01-sdd-openapi-contract-first.yaml",
+      "sha256": "d4ed2594a583c50d521b50e2bed46c7635088e3066df90adf544428b9a3288c9"
+    },
+    {
+      "path": "compliance/contracts/02-tdd-bdd-edd-verification-contract.yaml",
+      "sha256": "8155d54c0c6764e7604a2dc7bc53c18984f378d65c5ce26c20975d0c5e76de55"
+    },
+    {
+      "path": "compliance/contracts/03-architecture-sad-adr-techstack-baas-cqrs-es.yaml",
+      "sha256": "4d4952feea344dbfb326be3eb3ab7b0538033216410ef2c3447e27a7f11526ef"
+    },
+    {
+      "path": "compliance/contracts/04-aidd-moa-moe-graphrag-ooda-durable-exec.json",
+      "sha256": "243137ede7cbc1e26467b4d5479663f3234ec428f5973a9eb03ea1209d3e1aac"
+    },
+    {
+      "path": "compliance/contracts/05-sandbox-cicd-gitops-slsa-ssdf-cis.yaml",
+      "sha256": "b3f33eeb2fdc9114a8ebe5c0f9a1906db8ce4ecaf95edcd6066c1debf02fd92d"
+    },
+    {
+      "path": "compliance/contracts/06-zero-trust-mfa-rbac-abac-zdi-audit.rego",
+      "sha256": "eb7831aa84f6b528f5cd8139ea4b22bbf2917602afd0b1d91bf7bcdd12678da8"
+    },
+    {
+      "path": "compliance/contracts/07-chaos-resilience-fairness-contract.yaml",
+      "sha256": "6ed2b210b59a9601bf4335f81bc186f1c072dd8225204d0368ce3351e087eb6c"
+    },
+    {
+      "path": "compliance/contracts/08-ai-governance-iso42001-nist-rmf-eu-ai-act.yaml",
+      "sha256": "8bcd0f9d11e327c6a116af80e1b1841812107ea21a539db5382bb1e63c7a4961"
+    },
+    {
+      "path": "compliance/contracts/09-oscal-grc-integration-contract.json",
+      "sha256": "f8f58ecf8fb72c823ce21e82ff59a6b0dd037363aefca1d775ebeb1d0303b396"
+    },
+    {
+      "path": "compliance/contracts/10-cross-volume-37-sync-matrix.yaml",
+      "sha256": "c6d1f147b86d16c0d64efbcee935146c213003747690abf0ecb979c74e2b4454"
+    }
+  ]
+}

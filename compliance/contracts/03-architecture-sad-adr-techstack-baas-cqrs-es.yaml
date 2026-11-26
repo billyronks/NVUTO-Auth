@@ -1,0 +1,45 @@
+contract_id: NVUTO-CONTRACT-03-ARCHITECTURE
+version: 1.0.0
+guardrails_enforced: [SAD, ADR, EAD, Tech-Stack Standardization, BaaS, CQRS, Event Sourcing]
+tech_stack_standardization:
+  core_engine:
+    language: Go 1.27.3
+    database: PostgreSQL 18 (non-superuser runtime role)
+    reverse_proxy: Caddy v2.11.7
+    container_base: "FROM scratch (UID 65532, zero shell, read-only rootfs)"
+    embedded_account_ui: "Zero-dependency vanilla HTML/CSS/JS (ADR-DI-001)"
+  enterprise_planes:
+    oidc_protocol_plane: "Ory Hydra OSS — STRICTLY PostgreSQL 18 ONLY (ADR-004; YugabyteDB OSS PROHIBITED)"
+    authorization_plane: "SpiceDB ReBAC (tenant-scoped schema.zed)"
+    web_console_ui: "Next.js/React + atlas-design-system tokens + Radix/React Aria (ADR-DI-001)"
+    mobile_clients: "Expo 57 / React Native 0.86 & Flutter 3.38"
+    ci_runners: "Local macOS/Linux + Managed Jenkins (ADR-010; NO new GitHub Actions)"
+baas_portability_contract:
+  mit_standalone_self_host_preserved: true
+  zero_proprietary_cloud_sdk_in_core: true
+  single_binary_plus_postgres_bootable: true
+architectural_dependency_rules:
+  forbidden_imports:
+    - from: "NVUTO-Auth/internal/service/**"
+      to: ["StratoID/**", "ory/hydra/**"]
+      reason: "Preserve clean standalone MIT engine boundary (ADR-001)"
+    - from: "StratoID/platform/tenancy/**"
+      to: ["hardcoded-authentik-only-structs"]
+      reason: "Require provider-neutral ClaimsNormalizer (CONTRA-006)"
+cqrs_separation_contract:
+  query_side_hot_reads:
+    - endpoint: "/.well-known/jwks.json"
+      store: "Edge CDN / in-memory read cache (zero DB hits)"
+      target_p95_ms: 50
+    - endpoint: "/api/v1/auth/me"
+      store: "Read-optimized indexed session projection"
+  command_side_mutations:
+    - operations: ["register", "login", "refresh", "revoke", "mfa_enroll", "step_up", "dsar_erase"]
+      isolation_level: "READ COMMITTED / SERIALIZABLE on token family rotation"
+      atomicity: "Single PostgreSQL transaction writing state + auth_outbox + auth_audit"
+event_sourcing_envelope_contract:
+  specversion: "1.0"
+  format: CloudEvents-JSON
+  required_fields: [id, source, type, time, subject_id, tenant_id, actor_id, correlation_id, payload_hash_sha256]
+  outbox_delivery_guarantee: "At-least-once via FOR UPDATE SKIP LOCKED; body scrubbed immediately post-delivery (mail.go:34)"
+  prohibited_payload_fields: [password, password_hash, mfa_secret, recovery_code, raw_refresh_token, raw_access_token]

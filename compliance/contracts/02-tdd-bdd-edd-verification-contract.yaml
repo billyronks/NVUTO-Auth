@@ -1,0 +1,57 @@
+contract_id: NVUTO-CONTRACT-02-VERIFICATION
+version: 1.0.0
+guardrails_enforced: [TDD, BDD, EDD, GSD, RAD, DRY, SOLID]
+red_green_verify_policy:
+  require_failing_test_before_fix: true
+  max_atomic_pr_loc: 400
+  separate_formatting_from_logic_commits: true
+  ban_unjustified_nolint: true
+  max_cyclomatic_complexity_go: 15
+  max_ast_duplication_percent: 3.0
+  go_race_detector_runs: 3
+baseline_contradiction_closure_contracts:
+  CONTRA-001:
+    file: NVUTO-Auth/internal/service/sessions.go
+    rule: "Ban Go time.Now() in SQL expiry predicates; enforce PostgreSQL clock_timestamp()"
+    required_test: TestSessionExpiryUsesDatabaseClockUnderSkew
+  CONTRA-002:
+    file: NVUTO-Auth/internal/service/service.go
+    rule: "Enforce full OpenAPI 3.1 required fields, min/max lengths, and additionalProperties=false"
+    required_test: TestDecodeEnforcesOpenAPIContractParity
+  CONTRA-003:
+    file: NVUTO-Auth/examples/resource-server/main.go
+    rule: "Return HTTP 503 on upstream auth outage; never collapse 503 into 401"
+    required_test: TestResourceServerFailClosed503Vs401
+  CONTRA-004:
+    file: NVUTO-Auth/internal/web/account.js
+    rule: "Single-flight refresh Promise mutex + display name + admin reset UI without framework bloat"
+    required_test: playwright/tests/refresh-mutex-and-account-ui.spec.ts
+  CONTRA-005:
+    file: NVUTO-Auth/internal/service/sessions.go
+    rule: "Eliminate duplicate auth_sessions queries in adminChange via single atomic SQL transaction"
+    required_test: TestAdminChangeSingleQueryAtomicity
+  CONTRA-006:
+    file: StratoID/platform/tenancy/authentik_access.go
+    rule: "Abstract provider claims behind ClaimsNormalizer interface (SOLID Dependency Inversion)"
+    required_test: TestClaimsNormalizerSupportsAuthentikAndNvutoHydra
+  CONTRA-007:
+    file: NVUTO-Auth/scripts/check.py
+    rule: "OS-aware binary naming (no .exe on macOS/Linux) and non-mutating gofmt -l check"
+    required_test: pytest tests/scripts/test_cross_platform_check.py
+bdd_mandatory_scenarios:
+  - feature: Refresh Token Reuse Detection
+    given: "A valid session family with rotated refresh token R1 -> R2"
+    when: "An adversary replays revoked token R1"
+    then: "NVUTO-Auth atomically revokes entire session family, returns HTTP 401, and writes WORM auth_audit event"
+  - feature: Cross-Tenant Isolation
+    given: "Principal P1 authenticated in Tenant A"
+    when: "P1 submits token or SCIM request targeting Tenant B resource"
+    then: "SpiceDB and NVUTO-Auth reject fail-closed with HTTP 403 and zero Tenant B metadata"
+edd_evaluation_contract:
+  benchmark_tasks_minimum: 60
+  held_out_private_split_percent: 20
+  security_category_pass_k3_floor: 1.00
+  injection_bypass_tolerance: 0.00
+  pii_leakage_tolerance: 0.00
+  mutation_kill_rate_target_security_pkgs: 0.85
+  current_execution_status: NOT_RUN

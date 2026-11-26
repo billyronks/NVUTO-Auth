@@ -1,0 +1,56 @@
+contract_id: NVUTO-CONTRACT-10-37-VOLUME-SYNC-AND-INCUMBENT-ADVANTAGE
+version: 1.0.0
+purpose: "Bidirectional synchronization binding Volume 13's 46 guardrails and 9 executable contracts to all 37 volumes so NVUTO-Auth outperforms Authentik, Keycloak, ZITADEL, Auth0, WorkOS, and Clerk."
+incumbent_outperformance_pillars:
+  - pillar: "Ultra-Lean Deterministic Go Core vs Heavy JVM/Python Incumbents"
+    incumbents_beaten: ["Keycloak (JVM memory footprint)", "Authentik (Python/Django/Celery complexity)"]
+    nvuto_advantage: "Single static Go 1.27.3 binary in FROM scratch (UID 65532) + PostgreSQL 18; zero runtime shell, minimal CVE surface, sub-second cold start"
+    verification_status: "Architecture VERIFIED_IMPLEMENTED; live comparative TPS benchmarks NOT_RUN (Gate G6)"
+  - pillar: "True MIT Open-Source Core Without AGPL/OEL Lock-In Traps"
+    incumbents_beaten: ["ZITADEL (AGPL-3.0)", "Auth0/Clerk/WorkOS (closed SaaS pricing cliffs)", "Hydra+YugabyteDB (OEL commercial trap)"]
+    nvuto_advantage: "MIT standalone NVUTO-Auth core + strict ADR-004 PostgreSQL 18 Hydra OSS discipline; BaaS portability without vendor lock-in"
+    verification_status: "VERIFIED_IMPLEMENTED"
+  - pillar: "AI-Era Security & 46-Guardrail Native Engineering"
+    incumbents_beaten: ["All legacy IAM incumbents lacking native Agentic Delegation, GraphRAG/OSCAL GRC, and 46-guardrail SDLC enforcement"]
+    nvuto_advantage: "RFC 8693 agentic delegation + 100% deterministic auth core + OPA Policy-as-Code + OSCAL/GRC + continuous pass^3 evaluation ratchet"
+    verification_status: "Contracts DRAFTED & EMBEDDED; runtime rollout Track B"
+volume_synchronization_map:
+  "01-02 (PRD & TRD)":
+    derives_from: "Dual-product MoSCoW scope, SLI/SLO budgets, bcrypt/AES crypto invariants"
+    impacts_via: "Contracts 01 & 02 enforce OpenAPI parity (CONTRA-002), DB clock (CONTRA-001), fail-closed 503 (CONTRA-003)"
+  "03-04 (DDD & Flows)":
+    derives_from: "Bounded contexts, immutable subject_id, refresh-family reuse & 5m step-up FSMs"
+    impacts_via: "Contracts 01, 02 & 06 enforce DDD value types, non-enumerating errors, and step-up OPA rules"
+  "05-06 (UI/UX & Frontend)":
+    derives_from: "ADR-DI-001 dual-surface (Atlas+Radix vs vanilla /account), RFC 10017 BFF __Host- cookies"
+    impacts_via: "Contracts 02 & 03 enforce CDD/FDD, single-flight refresh mutex (CONTRA-004), WCAG 2.2 AA+"
+  "07-08 (Architecture & PG18 Schema)":
+    derives_from: "ADR-001..010, 10 auth_* tables, non-superuser PG18 roles"
+    impacts_via: "Contracts 03, 05 & 06 mechanically block ADR-004 Hydra/YugabyteDB violations and enforce CIS PG18 + CQRS"
+  "09-10 (API/SDK/MCP & Events/Sagas)":
+    derives_from: "OpenAPI 3.1, read-only MCP diagnostics, auth_outbox immediate body scrub"
+    impacts_via: "Contracts 01, 03 & 06 enforce Contract-First validation, CloudEvents Event Sourcing, and zero-PII MCP"
+  "11-12 (Zero-Trust RBAC & Threat Model)":
+    derives_from: "27-claim ambiguity guard, SpiceDB ReBAC, STRIDE/LINDDUN threat register"
+    impacts_via: "Contracts 02 & 06 enforce ClaimsNormalizer (CONTRA-006), OPA RBAC/ABAC/MFA, and Zero-Trust Data Isolation"
+  "14-15 (Agentic Workforce & Knowledge/GraphRAG)":
+    derives_from: "P01-P06 disjoint worktree map, SHA-pinned ontology & hybrid retrieval"
+    impacts_via: "Contracts 04 & 05 enforce MoA/MoE routing, GraphRAG citations, Sandbox Isolation, and Durable Execution"
+  "16-19 (Roadmap, BDD/TDD, Perf/Chaos, SecTest)":
+    derives_from: "G0-G8 critical path, 8-workload k6 harness, OIDF & pentest gates"
+    impacts_via: "Contracts 02, 05 & 07 enforce TDD/BDD/EDD, mutation testing, Chaos experiments, and SAST/SBOM gates"
+  "20-22 (CI/CD GitOps, Cutover, SRE/DR)":
+    derives_from: "ADR-010 Jenkins/local runners, Stage 0-4 Authentik cutover, WAL/PITR DR"
+    impacts_via: "Contracts 05 & 07 enforce CONTRA-007 fix, SLSA L3, NIST SSDF, CIS benchmarks, and 99.95% resilience"
+  "23-25 (Audit, Compliance, Data Governance)":
+    derives_from: "WORM auth_audit, RFC 9700/10017/NIST 800-63-4, DSAR erasure & regional residency"
+    impacts_via: "Contracts 06, 08 & 09 enforce Immutable Audit Trail, ISO 42001/NIST AI RMF/EU AI Act, OSCAL & GRC sync"
+  "26-30 (Manuals, FinOps, Ecosystem, ADR/RFC, AGENTS.md)":
+    derives_from: "MIT + 175 notices, SCIM/SAML/OIDC federation, canonical AGENTS.md"
+    impacts_via: "Contracts 03, 04 & 05 enforce zero license contamination, BaaS portability, and cross-platform agent rules"
+  "31-33 (GA Gate, Vertical Overlays, Discovery)":
+    derives_from: "NO-GO GA baseline, FinTech/Telecom(brivas-verify)/GovOS/HIPAA overlays, 5-repo baseline"
+    impacts_via: "Contracts 06, 08, 09 & 10 gate G0-G8 release sign-off with zero fabricated claims"
+  "34-37 (AI Untangling, OODA, Cross-Agent Skills, Eval Ratchet)":
+    derives_from: "CONTRA-001..007 surgical fixes, L0-L3 OODA, SKILL.md bundles, pass^3 quality ratchet"
+    impacts_via: "Contracts 02 & 04 lock all 46 guardrails into permanent CI ratchets, portable skills, and 60-task EDD evals"

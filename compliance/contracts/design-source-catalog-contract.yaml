@@ -1,0 +1,23 @@
+contract_id: NVUTO-STRATOGROUP-DESIGN-SYSTEM-CONTRACT
+version: 1.0.0
+catalogue_reconciliation:
+  tabulated_references: 240
+  distinct_source_urls: 235
+  sections_covered: 15
+  current_adoption_status: DISCOVERY_AND_EVALUATION_ONLY
+nvuto_auth_and_stratoid_binding:
+  adr_di_001_dual_surface:
+    embedded_nvuto_account_ui: "Zero-dependency vanilla HTML/CSS/JS (NEVER bundle React/npm into NVUTO-Auth standalone binary)"
+    stratoid_enterprise_console: "First-party Strato-Design-System tokens (atlas-design-system + Radix/React Aria/shadcn/ui patterns; ASTRYX & PatternFly architectural references)"
+    govos_citizen_auth_overlay: "GOV.UK Frontend / USWDS / SGDS accessible plain-HTML & WCAG 2.2 AA+ patterns"
+    brivas_telecom_console: "Preserve Dashly X-inspired collapsible sidebar, expandable submenus, dynamic tiles, light/dark modes & optional breadcrumbs"
+    ai_advisory_copilot_ui: "Vercel AI Elements + Assistant UI patterns with mandatory EU AI Act Art. 50 disclosure badge"
+    agent_design_memory: "Google DESIGN.md + AGENTS.md + CLAUDE.md at repo root"
+mandatory_qualification_gate:
+  require_immutable_commit_sha: true
+  require_spdx_license_and_trademark_review: true
+  block_unreviewed_agpl_gpl_or_deprecated_archives: true
+  deprecated_references_banned_as_dependencies: ["Shopify/polaris (polaris-react-archive)", "govuk_template", "govuk_frontend_toolkit"]
+  require_sandboxed_build_zero_secrets: true
+  require_wcag_2_2_aa_axe_and_playwright_keyboard_pass: true
+  require_sbom_and_license_registry_entry: true

@@ -1,0 +1,22 @@
+contract_id: NVUTO-CONTRACT-08-AI-REGULATORY-GOVERNANCE
+version: 1.0.0
+guardrails_enforced: [ISO/IEC 42001, NIST AI RMF, EU AI Act Compliance]
+certification_honesty_statement:
+  status: ALIGNED_UNAUDITED
+  external_certificates_held: []
+  prohibition: "NEVER claim ISO/IEC 42001 certification or EU AI Act conformity assessment completion prior to accredited external audit"
+iso_iec_42001_aims_contract:
+  clause_5_leadership: "Named AI Governance Owner + Security Lead veto on Tier 2/3 actions"
+  clause_6_risk_assessment: "Mandatory STRIDE + LINDDUN + AI Impact Assessment prior to activating any model"
+  clause_8_operation: "Versioned Model Cards (weights SHA, dataset SHA, eval score, fairness slice, license)"
+  clause_9_performance_eval: "Quarterly EDD + red-team prompt-injection re-evaluation (Vol 37 Ratchet)"
+nist_ai_rmf_1_0_contract:
+  GOVERN: "Non-overridable Safety Fence + L0-L3 Autonomy Tiers + 7-role GA Sign-Off"
+  MAP: "Explicit prohibition of AI in synchronous auth/JWT/SpiceDB hot paths; CGNAT/AT fairness mapping"
+  MEASURE: "500-case prompt-injection eval, 0% PII leak gate, pass^3 consistency floor"
+  MANAGE: "50ms timeout circuit breaker, one-click tenant kill-switch, instant deterministic fallback"
+eu_ai_act_compliance_contract:
+  prohibited_practices_art5_screened: "Zero subliminal manipulation, social scoring, or unauthorized biometric categorization"
+  transparency_art50: "Explicit UI badge & API header (`X-NVUTO-AI-Advisory: true`) whenever AI output is displayed"
+  human_oversight_art14: "HITL Tier 2/3 step-up approval + human appeal for any risk-triggered restriction"
+  opt_out_guarantee: "Tenants can disable 100% of AI features with zero degradation to core IAM"

@@ -1,0 +1,89 @@
+{
+  "contract_id": "NVUTO-CONTRACT-04-AGENTIC-AI",
+  "version": "1.0.0",
+  "guardrails_enforced": [
+    "AIDD",
+    "MoA/MoE",
+    "Agentic Workflows",
+    "GraphRAG",
+    "OODA",
+    "Durable Execution"
+  ],
+  "hard_deterministic_boundary": {
+    "llm_in_synchronous_auth_path": false,
+    "llm_allowed_to_sign_jwt_or_grant_rbac": false,
+    "advisory_timeout_ms": 50,
+    "timeout_fallback": "DETERMINISTIC_STATIC_POLICY"
+  },
+  "moa_moe_routing_contract": {
+    "tiers": [
+      {
+        "tier": "LOCAL_CLASSIFIER",
+        "engine": "ONNX / GBDT",
+        "max_latency_ms": 10,
+        "tasks": [
+          "login_risk_signal"
+        ]
+      },
+      {
+        "tier": "FAST_LLM",
+        "tasks": [
+          "read_only_discovery",
+          "formatting",
+          "doc_lint"
+        ],
+        "temperature": 0.0
+      },
+      {
+        "tier": "FRONTIER_LLM",
+        "tasks": [
+          "crypto_review",
+          "architecture_adr",
+          "security_remediation"
+        ],
+        "temperature": 0.0
+      },
+      {
+        "tier": "INDEPENDENT_VERIFIER",
+        "rule": "Must be distinct session/context from authoring agent (PROMPT-38)"
+      }
+    ],
+    "floating_model_aliases_prohibited": true
+  },
+  "graphrag_grounding_contract": {
+    "hybrid_retrieval": [
+      "BM25_LEXICAL",
+      "DENSE_VECTOR",
+      "ONTOLOGY_GRAPH_1_2_HOP"
+    ],
+    "mandatory_citation_fields": [
+      "source_id",
+      "repo_path",
+      "commit_sha",
+      "line_range"
+    ],
+    "unknown_abstention_required": true,
+    "pii_indexing_prohibited": true
+  },
+  "ooda_and_autonomy_contract": {
+    "loop_phases": [
+      "OBSERVE",
+      "ORIENT",
+      "DECIDE",
+      "ACT",
+      "MECHANICALLY_VERIFY"
+    ],
+    "circuit_breaker_max_consecutive_failures": 3,
+    "autonomy_tiers": {
+      "L0": "Read-only discovery, analysis & doc generation (autonomous)",
+      "L1": "Isolated worktree coding, unit/integration tests & linters (autonomous in P01-P06 scope)",
+      "L2": "Pull requests & staging GitOps (requires green CI + human review)",
+      "L3": "Production cutover, key rotation, security waivers (STRICTLY HUMAN-ONLY)"
+    }
+  },
+  "durable_execution_contract": {
+    "checkpoint_file_schema": "artifacts/handoffs/PROMPT-{id}.json",
+    "idempotency_key_required": true,
+    "crash_recovery_mode": "Resume from last VERIFIED checkpoint without duplicating side effects"
+  }
+}
