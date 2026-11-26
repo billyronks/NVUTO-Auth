@@ -1,0 +1,43 @@
+{
+  "prompt_id": "PROMPT-20",
+  "volume": "20-ci-cd",
+  "wave": "Wave 5 \u2014 Verification, Delivery & Ops",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "4448fec0c9268eaadcb8513f2778c16e44b752b3",
+  "files_changed": [
+    "scripts/check.py",
+    "scripts/verify_package.py",
+    "scripts/integration.py",
+    "scripts/example_smoke.py",
+    "scripts/package.py",
+    "scripts/test_cross_platform_ci.py",
+    "Jenkinsfile",
+    "Makefile",
+    "infra/terraform/main.tf",
+    "infra/helm/nvuto-auth/Chart.yaml",
+    "infra/helm/nvuto-auth/values.yaml",
+    "00-control/commit-and-branch-baseline.json"
+  ],
+  "commands_run": [
+    {
+      "cmd": "python scripts/check.py --no-mutate",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/repo_archaeology.py --read-only --verify-baseline",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "contradictions_closed": [
+    "CONTRA-007"
+  ],
+  "unresolved_risks": [
+    "terraform and helm CLI binaries not installed locally; manifest invariants verified via scripts/test_cross_platform_ci.py"
+  ],
+  "honesty_tags": {
+    "terraform_cli": "NOT_RUN",
+    "helm_cli": "NOT_RUN",
+    "check_no_mutate": "PASS_LOCAL"
+  }
+}
