@@ -1,0 +1,31 @@
+{
+  "prompt_id": "PROMPT-16",
+  "volume": "16-tickets-roadmap",
+  "wave": "Wave 5 \u2014 Verification, Delivery & Ops",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "828df0edbcd0196bb4750b182448fd2bf5a689f7",
+  "files_changed": [
+    "roadmap/backlog-batches.json",
+    "roadmap/backlog-batches.csv",
+    "scripts/validate_roadmap_dag.py",
+    "scripts/test_validate_roadmap_dag.py",
+    "scripts/package.py"
+  ],
+  "commands_run": [
+    {
+      "cmd": "python scripts/validate_roadmap_dag.py --input roadmap/backlog-batches.json",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/check.py",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "External staging/OIDF/pentest batches remain honestly NOT_RUN/BLOCKED_EXTERNAL"
+  ],
+  "honesty_tags": {
+    "staging_cutover_batches": "BLOCKED_EXTERNAL"
+  }
+}
