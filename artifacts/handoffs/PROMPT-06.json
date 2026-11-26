@@ -1,0 +1,43 @@
+{
+  "prompt_id": "PROMPT-06",
+  "volume": "06-frontend-contracts",
+  "wave": "Wave 2 \u2014 Protocol, BFF & UX",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "4a1d7bd6305bfd6e63b39e7ff872556743ef3b1b",
+  "files_changed": [
+    "internal/service/account.js",
+    "internal/bff/cookies.go",
+    "internal/bff/cookies_test.go",
+    "scripts/generate_ts_sdk.py",
+    "sdk/typescript/nvuto-auth-client.ts",
+    "tests/frontend/refresh_mutex_test.mjs",
+    "scripts/test_frontend_contracts.py",
+    "scripts/package.py",
+    "00-control/commit-and-branch-baseline.json"
+  ],
+  "commands_run": [
+    {
+      "cmd": "node tests/frontend/refresh_mutex_test.mjs",
+      "exit_code": 0
+    },
+    {
+      "cmd": "go test -v ./internal/bff/...",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python scripts/check.py && python scripts/package.py && python scripts/verify_package.py",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "contradictions_closed": [
+    "CONTRA-004"
+  ],
+  "unresolved_risks": [
+    "Full Chromium Playwright multi-tab UI runner remains NOT_RUN locally; single-flight JS concurrency verified directly in Node.js v24 VM"
+  ],
+  "honesty_tags": {
+    "node_vm_concurrency_test": "PASS_LOCAL",
+    "playwright_chromium": "NOT_RUN"
+  }
+}
