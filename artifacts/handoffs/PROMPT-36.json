@@ -1,0 +1,38 @@
+{
+  "prompt_id": "PROMPT-36",
+  "volume": "36-cross-agent-skills",
+  "wave": "Wave 7 \u2014 Agentic Quality & Continuous Ratchet",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "faa6c946a3b5360777f0ae2e9e13e87d250065e3",
+  "files_changed": [
+    "skills/nvuto-repo-archaeology/SKILL.md",
+    "skills/nvuto-contradiction-audit/SKILL.md",
+    "skills/nvuto-go-auth-hardening/SKILL.md",
+    "skills/nvuto-sql-migration-guard/SKILL.md",
+    "skills/nvuto-hydra-oidc-ops/SKILL.md",
+    "skills/nvuto-bff-session-audit/SKILL.md",
+    "skills/nvuto-contract-testing/SKILL.md",
+    "skills/nvuto-security-triage/SKILL.md",
+    "skills/nvuto-doc-factory-publish/SKILL.md",
+    "skills/nvuto-ga-passport-verify/SKILL.md",
+    "plugin.json",
+    "scripts/validate_skills.py",
+    "tests/skills/run_golden_fixtures.py",
+    "scripts/package.py"
+  ],
+  "commands_run": [
+    {
+      "cmd": "C:\\Python314\\python.exe scripts/validate_skills.py --all",
+      "exit_code": 0
+    },
+    {
+      "cmd": "C:\\Python314\\python.exe tests/skills/run_golden_fixtures.py",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [],
+  "honesty_tags": {
+    "portable_skills_and_supply_chain": "PASS_LOCAL"
+  }
+}
