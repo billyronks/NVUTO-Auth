@@ -141,12 +141,17 @@ func validTenantSlug(s string) bool {
 
 func validateEndpointFields(pattern string, fields map[string]json.RawMessage, q request) error {
 	for _, s := range []string{q.Tenant, q.Email, q.Name, q.Password, q.NewPassword, q.Code, q.RecoveryCode, q.Token, q.RefreshToken, q.Proof, q.UserID, q.State} {
-		if !utf8.ValidString(s) || strings.ContainsRune(s, 0) || len(s) > 256 {
+		if !utf8.ValidString(s) || strings.ContainsRune(s, 0) {
 			return bad("invalid_request")
 		}
 	}
 	if utf8.RuneCountInString(q.Name) > 120 {
 		return bad("name_too_long")
+	}
+	for _, s := range []string{q.Tenant, q.Code, q.RecoveryCode, q.Token, q.RefreshToken, q.Proof, q.UserID, q.State} {
+		if len(s) > 256 {
+			return bad("invalid_request")
+		}
 	}
 	if pattern == "" {
 		return nil
