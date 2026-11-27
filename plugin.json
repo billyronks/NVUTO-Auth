@@ -1,0 +1,28 @@
+{
+  "name": "nvuto-auth-engineering-suite",
+  "version": "1.0.0",
+  "description": "Vendor-neutral NVUTO-Auth engineering skills, safety rules, and read-only diagnostic MCP configuration.",
+  "license": "MIT",
+  "rules": [
+    "AGENTS.md"
+  ],
+  "mcp_servers": [
+    {
+      "name": "nvuto-mcp-diagnostics",
+      "source": "tools/nvuto-mcp/server.go",
+      "mode": "read-only"
+    }
+  ],
+  "skills": [
+    "skills/nvuto-repo-archaeology/SKILL.md",
+    "skills/nvuto-contradiction-audit/SKILL.md",
+    "skills/nvuto-go-auth-hardening/SKILL.md",
+    "skills/nvuto-sql-migration-guard/SKILL.md",
+    "skills/nvuto-hydra-oidc-ops/SKILL.md",
+    "skills/nvuto-bff-session-audit/SKILL.md",
+    "skills/nvuto-contract-testing/SKILL.md",
+    "skills/nvuto-security-triage/SKILL.md",
+    "skills/nvuto-doc-factory-publish/SKILL.md",
+    "skills/nvuto-ga-passport-verify/SKILL.md"
+  ]
+}
