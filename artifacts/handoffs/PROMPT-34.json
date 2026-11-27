@@ -1,0 +1,32 @@
+{
+  "prompt_id": "PROMPT-34",
+  "volume": "34-ai-code-untangling",
+  "wave": "Wave 7 \u2014 Agentic Quality & Continuous Ratchet",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "81167871bb9ae27aae503ea7ee1781d60d954294",
+  "files_changed": [
+    "internal/analyzer/astcheck.go",
+    "internal/analyzer/astcheck_test.go",
+    "scripts/check_diff_budget.py",
+    "docs/quality/ai-pr-security-rubric.md"
+  ],
+  "commands_run": [
+    {
+      "cmd": "go test -v ./internal/analyzer/...",
+      "exit_code": 0
+    },
+    {
+      "cmd": "C:\\Python314\\python.exe scripts/check_diff_budget.py --max-loc 400",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "go test -race is unsupported on local windows/386 toolchain; go vet and custom go/ast ratchets passed"
+  ],
+  "honesty_tags": {
+    "go_ast_ratchet": "PASS_LOCAL",
+    "go_race_detector_windows_386": "NOT_RUN",
+    "golangci_lint_binary": "NOT_RUN"
+  }
+}
