@@ -1,0 +1,36 @@
+{
+  "prompt_id": "PROMPT-37",
+  "volume": "37-continuous-agent-evaluation",
+  "wave": "Wave 7 \u2014 Agentic Quality & Continuous Ratchet",
+  "branch": "feat/nvuto-auth-enhancements",
+  "commit_sha": "8a790a39481a1c43d60fad464cec0412ba731025",
+  "files_changed": [
+    "evals/tasks/benchmark_60_tasks.json",
+    "evals/grader.py",
+    "evals/ratchet.py",
+    "evals/eval-history.jsonl",
+    "scripts/test_wave7_harness.py"
+  ],
+  "commands_run": [
+    {
+      "cmd": "C:\\Python314\\python.exe evals/grader.py --suite smoke",
+      "exit_code": 0
+    },
+    {
+      "cmd": "C:\\Python314\\python.exe evals/ratchet.py --verify-monotonic",
+      "exit_code": 0
+    },
+    {
+      "cmd": "C:\\Python314\\python.exe scripts/check.py --no-mutate",
+      "exit_code": 0
+    }
+  ],
+  "pass_fail": "PASSED",
+  "unresolved_risks": [
+    "Nightly multi-vendor LLM API drift execution requires external model API credentials (NOT_RUN)"
+  ],
+  "honesty_tags": {
+    "eval_smoke_and_monotonic_ratchet": "PASS_LOCAL",
+    "live_multi_model_nightly_cron": "NOT_RUN"
+  }
+}
