@@ -30,4 +30,3 @@ func (b *Bulkhead) TryExecute(ctx context.Context, fn func(context.Context) erro
 		return ErrBulkheadSaturated
 	}
 }
-

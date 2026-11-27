@@ -163,4 +163,3 @@ func ValidateSpiceDBSchemaFile(path string) error {
 	}
 	return nil
 }
-

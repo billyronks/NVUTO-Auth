@@ -50,4 +50,3 @@ func ValidateStepUpBinding(grantSessionID, activeSessionID string, grantVersion,
 	}
 	return nil
 }
-

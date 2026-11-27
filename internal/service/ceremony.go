@@ -79,4 +79,3 @@ func (s *PasskeyCeremonyStore) CompleteAssertion(rawChallenge, userID, tenantID,
 	s.signCounts[credentialID] = signCount
 	return nil
 }
-

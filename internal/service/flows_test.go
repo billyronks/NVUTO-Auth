@@ -119,4 +119,3 @@ func TestCeremonySingleUseOriginRPIDAndCloneDefense(t *testing.T) {
 		t.Fatal("cloned authenticator signCount rollback accepted")
 	}
 }
-

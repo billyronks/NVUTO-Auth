@@ -89,4 +89,3 @@ func TestChaosBcryptBulkheadProtectsHotLanesAnd300msLatencyFailsClosed(t *testin
 		t.Fatal("injected 300ms latency failed to trip context deadline")
 	}
 }
-
