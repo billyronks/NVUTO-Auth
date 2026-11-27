@@ -61,7 +61,7 @@
     },
     {
       "path": "compliance/contracts/03-architecture-sad-adr-techstack-baas-cqrs-es.yaml",
-      "sha256": "4d4952feea344dbfb326be3eb3ab7b0538033216410ef2c3447e27a7f11526ef"
+      "sha256": "02af53f2e4e694d03b37605c2cf12adc49e1a14acf99116c5e315d68696be8fa"
     },
     {
       "path": "compliance/contracts/04-aidd-moa-moe-graphrag-ooda-durable-exec.json",
@@ -89,7 +89,7 @@
     },
     {
       "path": "compliance/contracts/10-cross-volume-37-sync-matrix.yaml",
-      "sha256": "c6d1f147b86d16c0d64efbcee935146c213003747690abf0ecb979c74e2b4454"
+      "sha256": "74c85faf78ab83f5d85fe7df40ceb7a3f1c16ebbc18a38591d797c67059288de"
     }
   ]
 }

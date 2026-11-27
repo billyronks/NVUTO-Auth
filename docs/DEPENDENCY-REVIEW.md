@@ -1,6 +1,6 @@
 # Dependency review â€” 21 October 2026
 
-The inherited Go 1.26.0 build and x/text dependency had reachable security findings. The release now requires Go 1.27.3 and updates pgx, x/crypto, x/sync and x/text to patched versions recorded in go.mod/go.sum. The current source scan with govulncheck v1.9.0 reports zero reachable vulnerabilities and zero vulnerabilities in imported packages.
+The inherited Go 1.26.0 build and x/text dependency had reachable security findings, and Go 1.27.3 was subsequently affected by GO-2026-6859 (CVE-2026-97054 in net/http MaxBytesReader). The release now requires Go 1.27.4 while preserving the 16 KiB HTTP request limits and updates pgx, x/crypto, x/sync and x/text to patched versions recorded in go.mod/go.sum. The current source scan with govulncheck v1.9.0 reports zero reachable vulnerabilities and zero vulnerabilities in imported packages.
 
 One module-only advisory remains: [GO-2026-5932](https://pkg.go.dev/vuln/GO-2026-5932), which states that golang.org/x/crypto/openpgp is unmaintained and unsafe. This service imports x/crypto/bcrypt, not openpgp. The rebuilt Caddy proxy also has no openpgp package in its actual `go list -deps` import graph. The advisory has no fixed module version; the affected package is neither imported nor linked into the release. The narrow .trivyignore entry documents this non-applicable package rather than suppressing other vulnerabilities. Re-evaluate it whenever imports change; do not add OpenPGP functionality through this module.
 

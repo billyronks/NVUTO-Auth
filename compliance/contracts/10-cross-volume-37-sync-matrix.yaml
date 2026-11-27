@@ -4,7 +4,7 @@ purpose: "Bidirectional synchronization binding Volume 13's 46 guardrails and 9 
 incumbent_outperformance_pillars:
   - pillar: "Ultra-Lean Deterministic Go Core vs Heavy JVM/Python Incumbents"
     incumbents_beaten: ["Keycloak (JVM memory footprint)", "Authentik (Python/Django/Celery complexity)"]
-    nvuto_advantage: "Single static Go 1.27.3 binary in FROM scratch (UID 65532) + PostgreSQL 18; zero runtime shell, minimal CVE surface, sub-second cold start"
+    nvuto_advantage: "Single static Go 1.27.4 binary in FROM scratch (UID 65532) + PostgreSQL 18; zero runtime shell, minimal CVE surface, sub-second cold start"
     verification_status: "Architecture VERIFIED_IMPLEMENTED; live comparative TPS benchmarks NOT_RUN (Gate G6)"
   - pillar: "True MIT Open-Source Core Without AGPL/OEL Lock-In Traps"
     incumbents_beaten: ["ZITADEL (AGPL-3.0)", "Auth0/Clerk/WorkOS (closed SaaS pricing cliffs)", "Hydra+YugabyteDB (OEL commercial trap)"]

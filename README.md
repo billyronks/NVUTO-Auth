@@ -2,7 +2,7 @@
 
 [![Validate](https://github.com/billyronks/NVUTO-Auth/actions/workflows/ci.yml/badge.svg)](https://github.com/billyronks/NVUTO-Auth/actions/workflows/ci.yml)
 
-A standalone, self-hosted authentication service for one product/workspace. MIT licensed. Go 1.27.3, PostgreSQL 18, HTTPS and a STARTTLS SMTP provider are required.
+A standalone, self-hosted authentication service for one product/workspace. MIT licensed. Go 1.27.4, PostgreSQL 18, HTTPS and a STARTTLS SMTP provider are required.
 
 Use a fresh dedicated database for your NVUTO Auth installation.
 

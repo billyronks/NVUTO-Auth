@@ -4,7 +4,7 @@ A runnable, intentionally small product with its own login screen and protected 
 
 ## Run it
 
-First complete the repository's [self-hosting quickstart](../../docs/SELF-HOSTING.md): start auth, bootstrap your workspace, verify your email and optionally enroll MFA. Install Go 1.27.3 to run this example from source. Run all commands from the repository root.
+First complete the repository's [self-hosting quickstart](../../docs/SELF-HOSTING.md): start auth, bootstrap your workspace, verify your email and optionally enroll MFA. Install Go 1.27.4 to run this example from source. Run all commands from the repository root.
 
 Get the workspace UUID from your own local Compose database:
 

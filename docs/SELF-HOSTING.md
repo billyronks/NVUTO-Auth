@@ -19,7 +19,7 @@ Install Docker Engine with Compose v2.24.4+ and Python 3. Run:
     docker compose version
     python3 --version
 
-On Windows, use python instead of python3 if that is your installed command. Go is not required to build the service with Docker; Docker downloads its pinned build toolchain. The source-only example app below uses Go 1.27.3. Build images on a machine with enough memory for compilation; a small runtime host may need images built elsewhere. Production capacity must be measured for your workload.
+On Windows, use python instead of python3 if that is your installed command. Go is not required to build the service with Docker; Docker downloads its pinned build toolchain. The source-only example app below uses Go 1.27.4. Build images on a machine with enough memory for compilation; a small runtime host may need images built elsewhere. Production capacity must be measured for your workload.
 
 ## 2. Generate private configuration
 

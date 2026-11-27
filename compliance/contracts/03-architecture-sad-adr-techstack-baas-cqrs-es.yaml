@@ -3,7 +3,7 @@ version: 1.0.0
 guardrails_enforced: [SAD, ADR, EAD, Tech-Stack Standardization, BaaS, CQRS, Event Sourcing]
 tech_stack_standardization:
   core_engine:
-    language: Go 1.27.3
+    language: Go 1.27.4
     database: PostgreSQL 18 (non-superuser runtime role)
     reverse_proxy: Caddy v2.11.7
     container_base: "FROM scratch (UID 65532, zero shell, read-only rootfs)"
