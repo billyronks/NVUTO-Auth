@@ -2,65 +2,106 @@
 
 [![Validate](https://github.com/billyronks/NVUTO-Auth/actions/workflows/ci.yml/badge.svg)](https://github.com/billyronks/NVUTO-Auth/actions/workflows/ci.yml)
 
-A standalone, self-hosted authentication service for one product/workspace. MIT licensed. Go 1.27.4, PostgreSQL 18, HTTPS and a STARTTLS SMTP provider are required.
+NVUTO Auth is a standalone, self-hosted authentication service for one product or workspace. It manages accounts, verified email, passwords, invitations, multi-factor authentication (MFA), and sessions. Your product uses the HTTP API to establish the caller's identity and applies its own permissions to resources such as employee records, payroll, or projects.
 
-Use a fresh dedicated database for your NVUTO Auth installation.
+You run the service on your infrastructure and control the database, mail provider, and encryption keys. A hosted NVUTO account or activation key is unnecessary. The source is [MIT licensed](LICENSE). Preserve the license and [third-party notices](THIRD_PARTY_NOTICES.md) when redistributing it.
 
-Supported: optional public member registration, verified email, owner invitations with resend/revoke, password recovery, TOTP MFA and recovery codes, session listing/revocation, refresh rotation with reuse detection, current-state authorization, step-up authentication, encrypted mail outbox, and local one-time owner bootstrap.
+## What the standalone service supports
 
-Unsupported: central OIDC/OAuth identity provider, social SSO, SMS, native SDKs, custom role administration, owner transfers, push notifications, and multi-region deployment. The built-in owner can invite and administer members; members cannot grant privileges. Public registration never creates an owner.
-
-## Self-host it in your infrastructure
-
-Developers run their own instance alongside their product. No sign-in to auth.nvuto.com, activation key or NVUTO-hosted account is required. You control its database, users, email provider and keys. You may keep the service's source inside your product repository under the MIT license; preserve its license and notices.
-
-Download a [source release](https://github.com/billyronks/NVUTO-Auth/releases), or clone the repository below. Start with the **[self-hosting quickstart](docs/SELF-HOSTING.md)**. It covers a fresh Docker installation, local verification, initial owner setup, your own HTTPS hostname and an existing reverse proxy.
-
-    git clone https://github.com/billyronks/NVUTO-Auth.git
-    cd NVUTO-Auth
-    python3 scripts/init_env.py
-
-This creates a private .env with independent database passwords and an encryption key and refuses to overwrite existing configuration. Fill its SMTP and initial-owner values, then start a fresh local instance:
-
-    docker compose -p nvuto-auth config --quiet
-    docker compose -p nvuto-auth up -d --build auth
-    docker compose -p nvuto-auth run --rm bootstrap
-
-Verify the owner's email and open http://localhost:8081/account. These commands are for a new local installation; the guide covers remote HTTPS before inviting real users. On Windows, use python if that is your Python command. Docker/Compose and Python are required; Docker builds the Go binary. A fresh database and verified STARTTLS email service are required for this manual walkthrough.
-
-| Developer task | Guide |
+| Capability | Behavior |
 | --- | --- |
-| Install on your own server | [Self-hosting quickstart](docs/SELF-HOSTING.md) |
-| Understand every setting, secrets and private networking | [Configuration](docs/CONFIGURATION.md) |
-| Add authentication to an existing product | [Integration contract](docs/INTEGRATION.md) |
-| Run a product with login, MFA and protected resources | [Working product example](examples/product-app/README.md) |
-| Preserve data and keys across updates | [Upgrades and rollback](docs/UPGRADING.md) |
-| Backups, cleanup, monitoring and incidents | [Operations](docs/OPERATIONS.md) |
+| Workspace and roles | One workspace per installation. A local bootstrap creates the first `owner`. The owner manages member invitations and account state. Public registration, when enabled, creates `member` accounts. |
+| Registration and email | Invite-only by default, with optional public member registration. Email verification establishes mailbox ownership. Owners can resend or revoke pending invitations. |
+| Passwords and recovery | Email/password sign-in, password changes, and password reset by email. Passwords require at least 15 Unicode characters and are capped at 72 UTF-8 bytes. Reset preserves enrolled MFA and requires the user to sign in again. |
+| MFA and recovery codes | Authenticator-app TOTP with single-use recovery codes. Owners can reset another user's MFA within their workspace. That user must re-enroll before regaining general access. |
+| Sessions | List sessions, revoke individual sessions or all other sessions, refresh a session, and sign out. Access credentials last up to 15 minutes and sessions expire after an absolute seven days. |
+| Sensitive actions | A fresh password and an enrolled factor, when applicable, yield a session-bound, single-use step-up proof that expires after five minutes. Password and factor changes revoke active sessions and pending grants. |
+| Audit and abuse controls | The standalone service records sensitive actions in PostgreSQL, applies database-backed rate limits, and resolves protected calls against current account, workspace, and session state. |
 
-For a native deployment, build with go build -trimpath -o nvuto-auth . and inject process environment yourself. The binary does not load .env. Provision separate migration/runtime database roles, run migrate with RUNTIME_DATABASE_ROLE, bootstrap once, and serve using the restricted runtime role; see the configuration and operations guides. This service is a standalone HTTP API, not a drop-in package for an existing application's routers or database.
+Central OAuth/OIDC identity-provider functionality, social SSO, SMS, push notifications, native mobile SDKs, custom role administration, owner transfer, and multi-region deployment are outside the standalone release.
 
-## API and integration
+## Runtime components
 
-The machine-readable contract is openapi.json. All API paths begin /api/v1/auth. Responses are {data: ...} or {error: stable_code}. Credentials are opaque 256-bit bearer values, not JWTs. Products validate them by calling GET /me; they must not decode them or infer permissions from unsigned headers.
+| Component | Responsibility |
+| --- | --- |
+| [Go service](main.go) | Runs the HTTP server, starts the mail worker, and provides maintenance commands. [Authentication handlers](internal/service) implement the [OpenAPI contract](openapi.json). |
+| [Account page](internal/service/account.html) | Embedded browser UI at `/account` for sign-in and account management. Its JavaScript uses same-origin requests and keeps bearer credentials in memory. |
+| [PostgreSQL schema](internal/service/schema.sql) | A dedicated PostgreSQL 18 database stores workspace and user records, credential hashes, sessions, single-use grants, audit events, rate-limit state, and the mail outbox. Run migrations with elevated database privileges and serve with the restricted runtime role. |
+| [Mail outbox and worker](internal/service/mail.go) | Persists queued verification, invitation, and recovery messages in PostgreSQL. The worker runs in the auth process, sends over verified SMTP STARTTLS, and retries failures. MFA seeds and pending mail bodies are encrypted with operator-managed keys. |
+| [Docker Compose](compose.yaml) | Brings up PostgreSQL, runs the migration service, and starts Auth on localhost. A separate bootstrap command creates the initial owner. |
+| [HTTPS edge](compose.production.yaml) | The production Compose overlay places [Caddy](deploy/Caddyfile) in front of Auth. An existing reverse proxy is also supported. Configure the public origin and trusted proxy addresses for the actual deployment. |
+| [Health and maintenance](docs/OPERATIONS.md) | `GET /health` checks process liveness. `GET /ready` checks schema/database availability and mail backlog. The binary exposes `serve`, `migrate`, `bootstrap`, `cleanup`, and `rotate-encryption`. |
 
-- POST /login with tenant, email, password returns access_token and refresh_token, or mfa_required plus challenge. Complete MFA with POST /mfa/verify using token: challenge and either code or recovery_code.
-- Send Authorization: Bearer <access_token> on protected requests. GET /me returns only identity, tenant, built-in role and MFA state. A product must still enforce its own resource authorization.
-- Logout accepts either a current access bearer or its stored refresh_token, so an expired access token does not prevent revoking renewal authority.
-- Access lasts up to 15 minutes. Sessions last an absolute seven days. POST /refresh takes refresh_token and replaces both tokens. The previous access token stops working. Reusing any old refresh token revokes the entire session family, including the concurrent winner; clients must serialize refreshes and sign in after an ambiguous refresh network failure.
-- POST /step-up with password and an enrolled factor returns a proof valid for five minutes, one operation, and the same session. Password alone cannot step up an MFA account.
-- POST /change-password takes new_password and proof. MFA setup takes proof and returns secret, otpauth_url and enrollment_token. Confirm with POST /mfa/confirm using token: enrollment_token and code. Factor changes and password changes revoke all sessions, grants and pending setup. Sign in again afterward.
-- POST /mfa/disable takes proof. Admin MFA reset requires an owner's fresh proof, rejects self/cross-workspace reset, revokes target credentials, and forces the target to enroll a new factor before accessing general resources. A restricted enrollment session permits only step-up, MFA setup/confirmation and logout.
-- POST /forgot-password and /resend-verification take tenant and email and return a generic response. Links expire after 15 minutes (initial verification and invitations: 24 hours). Reset takes token and new_password, never issues a session and preserves enrolled MFA.
-- Owner POST /invitations takes email, optional name and proof; returned user_id identifies the pending invitation. Resend and revoke require new proofs. Invitation acceptance takes token and new_password, verifies email possession and returns to sign-in.
+## Start a local instance
 
-No endpoint authenticates using cookies, query parameters, X-Access-Token, X-User-ID, X-Tenant-ID or caller-selected roles. There are no auth cookies. Browser fetches use credentials: omit, an explicit Authorization header, same-origin delivery and no token persistence. No CORS is enabled; use your own same-origin backend-for-frontend if needed. The configured Origin is checked whenever a browser supplies Origin. This contract avoids ambient cookie authority and its CSRF requirement. Do not add cookie authentication without designing and testing a new CSRF contract.
+Use Docker with Compose, Python 3, and an SMTP server that supports STARTTLS. Docker builds the Go binary. Native builds use the Go version pinned in [go.mod](go.mod). Use a fresh, dedicated database.
 
-Password policy: at least 15 Unicode characters, at most 72 UTF-8 bytes, no forced composition or periodic expiration. Recovery codes are random, single-use 256-bit values. TOTP accepts one adjacent 30-second interval and prevents reuse of a consumed time step.
+```sh
+git clone https://github.com/billyronks/NVUTO-Auth.git
+cd NVUTO-Auth
+python3 scripts/init_env.py
+```
 
-## Validation
+The helper creates a private `.env` with independent database passwords and an encryption key. It refuses to overwrite an existing file. Set the SMTP and initial-owner settings described in the [self-hosting guide](docs/SELF-HOSTING.md), then run:
 
-Run python scripts/check.py for formatting, unit tests, vet and build. Run python scripts/integration.py for a fresh private PostgreSQL cluster, restricted-role route tests, concurrency/failure tests, encryption rotation and backup/restore checks. Set PG_BIN if PostgreSQL binaries are elsewhere; on Linux pg_config supplies the default. Integration tests fail when invoked without the isolated runner; no database tests are silently counted as passed.
+```sh
+docker compose -p nvuto-auth config --quiet
+docker compose -p nvuto-auth up -d --build auth
+docker compose -p nvuto-auth run --rm bootstrap
+```
 
-The account-management browser integration is /account and internal/service/account.js. The runnable product integration is [examples/product-app](examples/product-app/README.md); examples/resource-server/main.go is a smaller bearer-validation sketch. See docs/ARCHITECTURE.md, docs/OPERATIONS.md and docs/AUDIT-REMEDIATION.md for boundaries and audit disposition.
+This local setup listens on `127.0.0.1:8081`. Enter the initial owner password at the bootstrap prompt, verify the owner's email, then open [the account page](http://localhost:8081/account). On Windows, use `python` if that is your Python command.
 
-For production HTTPS setup and plain-language hosting instructions, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Repeat the isolated HTTPS/SMTP container acceptance check with `python scripts/container_check.py`; scan the application and pinned supporting images with `python scripts/image_scan.py` (Trivy required).
+For a native installation, build with `go build -trimpath -o nvuto-auth .` and inject the process environment directly. The binary does not load `.env`. Follow the [configuration guide](docs/CONFIGURATION.md) for separate migration and runtime roles and the [deployment guide](docs/DEPLOYMENT.md) for HTTPS.
+
+## Integrate a product
+
+1. Send the workspace slug as `tenant` alongside the user's email and password to `POST /api/v1/auth/login`. If MFA is required, send the challenge as `token` to `POST /api/v1/auth/mfa/verify` with either the authenticator `code` or a `recovery_code`. If login returns `mfa_enrollment_required`, direct the user to `/account` to re-enroll before granting product access.
+2. Call `GET /api/v1/auth/me` with the access credential in the `Authorization: Bearer` header. Treat the returned user ID, tenant ID, role, and MFA state as identity data. Enforce workspace membership and product-specific resource permissions in your product backend.
+3. Serialize refresh calls for each session. A successful `POST /api/v1/auth/refresh` replaces both credentials and invalidates the old access credential. Reusing an earlier refresh credential revokes the entire session family, including a newer credential issued by a concurrent refresh. If a timeout leaves the refresh result ambiguous, sign in again.
+4. Use `POST /api/v1/auth/logout` with a current access credential or the stored refresh credential. The refresh option lets the client revoke the session after its access credential expires.
+
+Access and refresh credentials are opaque 256-bit values. Validate access through the API. The standalone service uses explicit bearer headers and same-origin browser requests with `credentials: omit`. It has no authentication cookies or CORS support. For a product on a different origin, use your own same-origin backend adapter and define its browser session and CSRF protections separately.
+
+The API returns `{data: ...}` or `{error: stable_code}`. The [OpenAPI file](openapi.json) defines the full request and response shapes. The [integration guide](docs/INTEGRATION.md) covers error handling, token storage, session lifecycle, and the product trust boundary.
+
+| API area | Example paths under `/api/v1/auth` |
+| --- | --- |
+| Enrollment and email | `/register`, `/verify-email`, `/resend-verification`, `/invitations/accept` |
+| Identity and sessions | `/login`, `/me`, `/refresh`, `/logout`, `/sessions`, `/sessions/revoke-others` |
+| Passwords and step-up | `/forgot-password`, `/reset-password`, `/change-password`, `/step-up` |
+| MFA | `/mfa/verify`, `/mfa/setup`, `/mfa/confirm`, `/mfa/disable` |
+| Owner administration | `/invitations`, `/invitations/{id}/resend`, `/invitations/{id}`, `/admin/mfa-reset`, `/admin/user-state` |
+
+## Libraries, examples, and extension code
+
+| Location | How it fits |
+| --- | --- |
+| [Go client](sdk/go/nvutoauth) and [TypeScript client](sdk/typescript/nvuto-auth-client.ts) | Source clients for integrations. Consult each client alongside OpenAPI to see its current coverage. |
+| [Product app](examples/product-app/README.md) and [resource server](examples/resource-server) | A runnable integration with login, MFA, and protected resources, plus a smaller server-side bearer validation example. |
+| [Feature registry](internal/config/features.go) and [authorization adapters](internal/authz) | Configuration and integration contracts for optional enterprise work, including Hydra OIDC, SpiceDB authorization, brokers, agent delegation, and FAPI 2.0. Standalone mode rejects enterprise dependency flags. A flag or adapter in the repository does not establish end-to-end provider support. |
+| [Federation](internal/federation), [SCIM](internal/scim), [policy](internal/policy), [risk](internal/risk), and related internal packages | Additional building blocks for integrations and engineering validation. The standalone service's registered routes define the supported HTTP surface. See [the internal package tree](internal) for audit, telemetry, privacy, metering, resilience, saga, BFF, and AI tooling code. |
+| [Developer CLI](cmd/nvuto-ctl), [tools](tools), and [evaluation fixtures](evals) | Local development and assurance tooling, including claims inspection and evaluation. These tools are outside the standalone sign-in path. |
+| [Infrastructure](infra) and [operations assets](ops) | Helm and Terraform definitions, monitoring assets, and disaster-recovery material. Use the deployment guide for the documented standalone setup and validate infrastructure assets in the target environment before relying on them. |
+
+## Operate and verify
+
+| Task | Reference |
+| --- | --- |
+| Install and configure a new instance | [Self-hosting](docs/SELF-HOSTING.md), [configuration](docs/CONFIGURATION.md), and [environment and CLI reference](docs/CONFIGURATION-REFERENCE.md) |
+| Understand credential storage and security boundaries | [Architecture and threat model](docs/ARCHITECTURE.md), [security reporting](SECURITY.md), and [audit remediation](docs/AUDIT-REMEDIATION.md) |
+| Deploy with HTTPS and verify production dependencies | [Deployment](docs/DEPLOYMENT.md) and [release evidence and remaining gates](docs/RELEASE.md) |
+| Back up, restore, monitor, and rotate encryption keys | [Operations](docs/OPERATIONS.md) and [upgrades and rollback](docs/UPGRADING.md) |
+
+Run these checks from the repository root:
+
+| Command | Coverage |
+| --- | --- |
+| `python scripts/check.py --no-mutate` | Formatting verification, tests, vet, build, and API contract consistency. |
+| `python scripts/integration.py` | Isolated PostgreSQL 18 acceptance tests, including restricted-role routes, concurrency, key rotation, and backup/restore. Set `PG_BIN` when PostgreSQL binaries are outside the default location. |
+| `python scripts/container_check.py` | Docker-based HTTPS and SMTP acceptance checks. |
+| `python scripts/image_scan.py` | Trivy scan of the application and supporting images. |
+| `python scripts/package.py` then `python scripts/secret_scan.py` | Builds the allowlisted source archive and scans its contents with Gitleaks. |
+| `python scripts/verify_package.py` | Verifies the archive and checks the clean extraction. |
+
+Release evidence describes what was verified for the recorded baseline. Confirm HTTPS, real mail delivery, backups and key custody, monitoring, and capacity for your own installation before inviting production users.
