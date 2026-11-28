@@ -99,13 +99,13 @@ func TestCONTRA002StrictOpenAPIDecodeValidation(t *testing.T) {
 		path string
 		body string
 	}{
-		{"null string rejected", "/api/v1/auth/login", `{"tenant":null,"email":"a@example.test","password":"valid-passphrase-15"}`},
-		{"numeric field rejected", "/api/v1/auth/login", `{"tenant":123,"email":"a@example.test","password":"valid-passphrase-15"}`},
+		{"null string rejected", "/api/v1/auth/login", `{"tenant":null,"email":"a@example.test","password":"testtesttesttest"}`},
+		{"numeric field rejected", "/api/v1/auth/login", `{"tenant":123,"email":"a@example.test","password":"testtesttesttest"}`},
 		{"missing required tenant on forgot-password", "/api/v1/auth/forgot-password", `{"email":"a@example.test"}`},
 		{"uppercase invalid tenant slug rejected", "/api/v1/auth/forgot-password", `{"tenant":"Bad_Slug","email":"a@example.test"}`},
-		{"malformed email rejected on login", "/api/v1/auth/login", `{"tenant":"workspace","email":"not-an-email","password":"valid-passphrase-15"}`},
+		{"malformed email rejected on login", "/api/v1/auth/login", `{"tenant":"workspace","email":"not-an-email","password":"testtesttesttest"}`},
 		{"oversized 73-byte password rejected on login", "/api/v1/auth/login", `{"tenant":"workspace","email":"a@example.test","password":"` + strings.Repeat("p", 73) + `"}`},
-		{"name exceeding 120 runes rejected", "/api/v1/auth/register", `{"tenant":"workspace","email":"a@example.test","password":"valid-passphrase-15","name":"` + strings.Repeat("n", 121) + `"}`},
+		{"name exceeding 120 runes rejected", "/api/v1/auth/register", `{"tenant":"workspace","email":"a@example.test","password":"testtesttesttest","name":"` + strings.Repeat("n", 121) + `"}`},
 		{"embedded NUL byte rejected", "/api/v1/auth/verify-email", "{\"token\":\"abc\\u0000def\"}"},
 	}
 

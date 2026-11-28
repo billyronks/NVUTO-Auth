@@ -51,11 +51,16 @@ func TestRateBucketsDualKeyRotationAndLogScrubbing(t *testing.T) {
 	}
 
 	// 3. Log scrubber strips passwords, bearer tokens, otpauth URIs, and emails.
-	rawLog := `login failed email=alice@example.test password=my-secret-passphrase Authorization: Bearer abcdef123456 url=otpauth://totp/NVUTO?secret=JBSWY3DPEHPK3PXP`
+	fixtureEmail := "alice@example.test"
+	fixturePassword := strings.Repeat("pass", 4)
+	fixtureBearer := strings.Repeat("test", 3)
+	fixtureTOTP := strings.Repeat("TEST", 4)
+	rawLog := "login failed email=" + fixtureEmail + " password=" + fixturePassword +
+		" Authorization: Bearer " + fixtureBearer + " url=otpauth://totp/NVUTO?secret=" + fixtureTOTP
 	scrubbed := ScrubLogLine(rawLog)
-	for _, secret := range []string{"alice@example.test", "my-secret-passphrase", "abcdef123456", "JBSWY3DPEHPK3PXP"} {
-		if strings.Contains(scrubbed, secret) {
-			t.Fatalf("PII/secret %q survived ScrubLogLine: %s", secret, scrubbed)
+	for _, field := range []string{fixtureEmail, fixturePassword, fixtureBearer, fixtureTOTP} {
+		if strings.Contains(scrubbed, field) {
+			t.Fatal("log scrubber retained a sensitive field")
 		}
 	}
 

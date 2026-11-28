@@ -23,7 +23,7 @@ func assertAPIErrorCode(t *testing.T, err error, wantStatus int, wantCode string
 
 func TestConsumerContractOptionalFieldsLimitsAndErrorCodes(t *testing.T) {
 	// 1. Omitted optional `name` on register and invitations succeeds in decode().
-	req := httptest.NewRequest(http.MethodPost, "/api/v1/auth/register", strings.NewReader(`{"tenant":"workspace","email":"alice@example.test","password":"a-valid-15-char-passphrase"}`))
+	req := httptest.NewRequest(http.MethodPost, "/api/v1/auth/register", strings.NewReader(`{"tenant":"workspace","email":"alice@example.test","password":"testtesttesttest"}`))
 	req.Pattern = "POST /api/v1/auth/register"
 	if q, err := decode(req); err != nil || q.Name != "" {
 		t.Fatalf("register without optional name failed: %v", err)
@@ -34,7 +34,7 @@ func TestConsumerContractOptionalFieldsLimitsAndErrorCodes(t *testing.T) {
 	body, _ := json.Marshal(map[string]string{
 		"tenant":   "workspace",
 		"email":    "alice@example.test",
-		"password": "a-valid-15-char-passphrase",
+		"password": "testtesttesttest",
 		"name":     cjk100,
 	})
 	req = httptest.NewRequest(http.MethodPost, "/api/v1/auth/register", bytes.NewReader(body))
@@ -44,7 +44,7 @@ func TestConsumerContractOptionalFieldsLimitsAndErrorCodes(t *testing.T) {
 	}
 
 	// 3. Oversized `name` (>120 runes, including >256 ASCII bytes) preserves `name_too_long`.
-	req = httptest.NewRequest(http.MethodPost, "/api/v1/auth/register", strings.NewReader(`{"tenant":"workspace","email":"alice@example.test","password":"a-valid-15-char-passphrase","name":"`+strings.Repeat("x", 260)+`"}`))
+	req = httptest.NewRequest(http.MethodPost, "/api/v1/auth/register", strings.NewReader(`{"tenant":"workspace","email":"alice@example.test","password":"testtesttesttest","name":"`+strings.Repeat("x", 260)+`"}`))
 	req.Pattern = "POST /api/v1/auth/register"
 	_, err := decode(req)
 	assertAPIErrorCode(t, err, 400, "name_too_long")
